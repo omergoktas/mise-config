@@ -6,7 +6,7 @@
 ~/Projeler/<name>, with the git task of the global mise file, which logs in to
 GitHub with the GH_TOKEN of fnox's global file, so a private repository clones
 too, and runs `mise bootstrap` there, which installs the project's own
-system packages, such as Rocky Linux's for Yastik's Linux kits, and its tools.
+system packages and tools.
 
 mise bootstrap's own [bootstrap.repos] would clone with whatever git program
 the machine has, which has no login for a private repository, so the clone
