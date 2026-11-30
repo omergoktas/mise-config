@@ -1,4 +1,4 @@
-# Copyright © 2026 Ömer Göktaş. All Rights Reserved.
+# Copyright © 2026 Ömer Göktaş. Licensed under the MIT License.
 
 # Ömer's own mise file, loaded in every folder: every development tool and
 # task he uses in any project. Their secrets lie encrypted in fnox's own
@@ -37,6 +37,8 @@ tombi = "1.11.2"
 tssh = "0.1.27"
 trzsz-go = "1.2.0"
 fnox = "1.50.0"
+android-sdk = { version = "23.0", lazy = true }
+"conda:include-what-you-use" = { version = "0.27", os = ["macos", "linux", "windows/x64"] }
 
 [tools."http:git"]
 version = "2.56.1"
@@ -71,6 +73,28 @@ postinstall = 'for %f in ("%MISE_TOOL_INSTALL_PATH%\links\busybox-w64*.exe") do 
 windows-arm64 = { url = "https://frippery.org/files/busybox/busybox-w64a-{{ version }}.exe" }
 windows-x64 = { url = "https://frippery.org/files/busybox/busybox-w64-{{ version }}.exe" }
 
+# The basic commands that Windows, with niubash and BusyBox, and macOS both
+# have, and that a bare Rocky Linux 10 lacks. mise bootstrap installs them
+# with dnf, and skips them on a machine without dnf.
+[bootstrap.packages]
+"dnf:bc" = "latest"
+"dnf:bind-utils" = "latest"
+"dnf:binutils" = "latest"
+"dnf:bzip2" = "latest"
+"dnf:cpio" = "latest"
+"dnf:curl" = "latest"
+"dnf:ed" = "latest"
+"dnf:file" = "latest"
+"dnf:iputils" = "latest"
+"dnf:less" = "latest"
+"dnf:lsof" = "latest"
+"dnf:net-tools" = "latest"
+"dnf:patch" = "latest"
+"dnf:plocate" = "latest"
+"dnf:psmisc" = "latest"
+"dnf:util-linux" = "latest"
+"dnf:xxd" = "latest"
+
 [env]
 RUFF_CACHE_DIR = "{{ xdg_cache_home }}/ruff"
 NIU_UPDATE_CHECK = "0"
@@ -79,7 +103,7 @@ NIU_UPDATE_CHECK = "0"
 # its own; beside it the developer's age key, which opens fnox's secrets, the
 # project's and these tasks' alike.
 FNOX_CONFIG_DIR = "{{ xdg_config_home }}/mise/fnox"
-FNOX_AGE_KEY_FILE = "{{ xdg_config_home }}/mise/fnox/keys/age-pc.txt"
+FNOX_AGE_KEY_FILE = "{{ xdg_config_home }}/mise/fnox/keys/age-og.txt"
 # Colors in every program's output, also in the pipes Ninja runs build steps
 # through, and in CMake's own diagnostics. gh then colors even the JSON it
 # writes into a pipe, and NO_COLOR does not stop it: a command whose output a
@@ -88,9 +112,34 @@ CLICOLOR_FORCE = "1"
 CMAKE_COLOR_DIAGNOSTICS = "TRUE"
 # AtQt builds its own build tools, such as imageutil, as hardened Debug builds.
 ATQT_TOOLS_DEBUG_HARDENING_ENABLED = "TRUE"
-GIT_EXEC_PATH = { value = "{% if tools['http:git'] is defined %}{{ tools['http:git'].path }}/{% if os() == 'windows' %}{% if arch() == 'arm64' %}clangarm64{% else %}mingw64{% endif %}/{% endif %}libexec/git-core{% endif %}", tools = true }
-GIT_TEMPLATE_DIR = { value = "{% if tools['http:git'] is defined %}{{ tools['http:git'].path }}/{% if os() == 'windows' %}{% if arch() == 'arm64' %}clangarm64{% else %}mingw64{% endif %}/{% endif %}share/git-core/templates{% endif %}", tools = true }
-GIT_CONFIG_SYSTEM = { value = "{% if tools['http:git'] is defined %}{{ tools['http:git'].path }}/etc/gitconfig{% endif %}", tools = true }
+
+[env.GIT_EXEC_PATH]
+tools = true
+value = '''
+{%- if tools["http:git"] is defined -%}
+  {{ tools["http:git"].path }}/
+  {%- if os() == "windows" -%}{{ arch(arm64="clangarm64", x64="mingw64") }}/{%- endif -%}
+  libexec/git-core
+{%- endif -%}
+'''
+
+[env.GIT_TEMPLATE_DIR]
+tools = true
+value = '''
+{%- if tools["http:git"] is defined -%}
+  {{ tools["http:git"].path }}/
+  {%- if os() == "windows" -%}{{ arch(arm64="clangarm64", x64="mingw64") }}/{%- endif -%}
+  share/git-core/templates
+{%- endif -%}
+'''
+
+[env.GIT_CONFIG_SYSTEM]
+tools = true
+value = '''
+{%- if tools["http:git"] is defined -%}
+  {{ tools["http:git"].path }}/etc/gitconfig
+{%- endif -%}
+'''
 
 # The gh and git tasks extend this template. git, which gh also runs, takes
 # GitHub's login from GH_TOKEN through these two settings: no helper of the
@@ -103,6 +152,11 @@ GIT_CONFIG_KEY_0 = "credential.helper"
 GIT_CONFIG_VALUE_0 = ""
 GIT_CONFIG_KEY_1 = "credential.https://github.com.helper"
 GIT_CONFIG_VALUE_1 = '!f() { test "$1" = get && echo username=x-access-token && echo "password=$$GH_TOKEN"; }; f'
+
+# mise bootstrap runs this task last, after the global tools are installed.
+[tasks.bootstrap]
+description = "Clone your projects and install the Android emulator's parts, as `mise bootstrap` does last"
+run = ["mise run projects", "mise run android-tools"]
 
 [tasks.gh]
 description = "Run GitHub's gh with your token, such as `mise run gh run list`"
@@ -159,16 +213,6 @@ arg "<folder>" help="the folder on the host, relative to its home folder, made i
 arg "<files>..." help="the files or folders here to upload"
 '''
 run = 'tssh -F "{{xdg_config_home}}/mise/remotes.conf"{% for file in usage.files %} --upload-file "{{file}}"{% endfor %} {{usage.host}} "mkdir -p {{usage.folder}} && trz -y -d {{usage.folder}}"'
-
-[tasks."remote:download"]
-description = "Download a file from a host of remotes.conf, whose python3 copies it, into a file here, such as `mise run remote:download linux-box audit/log.txt log.txt`"
-dir = "{{cwd}}"
-usage = '''
-arg "<host>" help="a host of remotes.conf, such as linux-box, windows-box or kokpit"
-arg "<file>" help="the file on the host, relative to its home folder"
-arg "<target>" help="the file here to write"
-'''
-run = 'tssh -F "{{xdg_config_home}}/mise/remotes.conf" {{usage.host}} "python3 -c \"import shutil, sys; shutil.copyfileobj(open(sys.argv[1], sys.argv[2]), sys.stdout.buffer)\" {{usage.file}} rb" > "{{usage.target}}"'
 
 [tasks.sound]
 description = "Run a Python script with the sound services' keys, such as `mise run sound tools/sounds/takes.py`"

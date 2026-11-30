@@ -1,4 +1,4 @@
-# Copyright © 2026 Ömer Göktaş. All Rights Reserved.
+# Copyright © 2026 Ömer Göktaş. Licensed under the MIT License.
 
 # The private age keys in fnox/keys/ open every secret of fnox/config.toml and
 # of the projects, so they stay on the machine.
