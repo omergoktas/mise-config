@@ -38,6 +38,19 @@ trzsz-go = "1.2.0"
 fnox = "1.50.0"
 android-sdk = { version = "23.0", lazy = true }
 "conda:include-what-you-use" = { version = "0.27", os = ["macos", "linux", "windows/x64"] }
+# conda-forge's builds. None has a Windows ARM64 build mise can install,
+# conda-forge has no aria2 or tree for Windows, and Windows has its own tree.
+"conda:aria2" = { version = "1.37.0", os = ["macos", "linux"] }
+"conda:benchmark" = { version = "1.10.0", os = ["macos", "linux", "windows/x64"] }
+"conda:tree" = { version = "2.3.2", os = ["macos", "linux"] }
+
+# aria2's own Windows build, which conda-forge lacks.
+[tools."http:aria2"]
+version = "1.37.0"
+os = ["windows/x64"]
+
+[tools."http:aria2".platforms]
+windows-x64 = { url = "https://github.com/aria2/aria2/releases/download/release-{{ version }}/aria2-{{ version }}-win-64bit-build1.zip" }
 
 [tools."http:git"]
 version = "2.56.1"
