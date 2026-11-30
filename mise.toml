@@ -141,16 +141,16 @@ value = '''
 '''
 
 # The gh and git tasks extend this template. git, which gh also runs, takes
-# GitHub's login from GH_TOKEN through these two settings: no helper of the
+# GitHub's login from GITHUB_TOKEN through these two settings: no helper of the
 # system's or the user's files, so no keychain keeps the token, and a helper for
-# github.com that answers with GH_TOKEN, which mise hands on as written for $$,
-# since fnox sets it only when the task runs.
+# github.com that answers with GITHUB_TOKEN, which mise hands on as written for
+# $$, since fnox sets it only when the task runs. gh reads GITHUB_TOKEN itself.
 [task_templates.github.env]
 GIT_CONFIG_COUNT = "2"
 GIT_CONFIG_KEY_0 = "credential.helper"
 GIT_CONFIG_VALUE_0 = ""
 GIT_CONFIG_KEY_1 = "credential.https://github.com.helper"
-GIT_CONFIG_VALUE_1 = '!f() { test "$1" = get && echo username=x-access-token && echo "password=$$GH_TOKEN"; }; f'
+GIT_CONFIG_VALUE_1 = '!f() { test "$1" = get && echo username=x-access-token && echo "password=$$GITHUB_TOKEN"; }; f'
 
 # mise bootstrap runs this task last, after the global tools are installed.
 [tasks.bootstrap]
@@ -163,7 +163,7 @@ extends = "github"
 dir = "{{cwd}}"
 raw = true
 raw_args = true
-run = "fnox exec --only GH_TOKEN -- gh"
+run = "fnox exec --only GITHUB_TOKEN -- gh"
 
 [tasks.git]
 description = "Run git with your GitHub login, such as `mise run git push`"
@@ -171,7 +171,7 @@ extends = "github"
 dir = "{{cwd}}"
 raw = true
 raw_args = true
-run = "fnox exec --only GH_TOKEN -- git"
+run = "fnox exec --only GITHUB_TOKEN -- git"
 
 # The remote tasks start tssh on remotes.conf, whose PasswordCommand lines ask
 # fnox for each host's password, so every task works with every host there.

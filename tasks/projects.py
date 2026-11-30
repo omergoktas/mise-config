@@ -4,7 +4,7 @@
 
 """Clones each of the user's projects that this machine lacks into
 ~/Projeler/<name>, with the git task of the global mise file, which logs in to
-GitHub with the GH_TOKEN of fnox's global file, so a private repository clones
+GitHub with the GITHUB_TOKEN of fnox's global file, so a private repository clones
 too, and runs `mise bootstrap` there, which installs the project's own
 system packages and tools.
 
