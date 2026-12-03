@@ -74,6 +74,7 @@ version = "1.5.1"
 os = ["windows"]
 strip_components = 1
 bin_path = "winuxcmd/bin"
+postinstall = 'if not exist "%USERPROFILE%\.niubash" mkdir "%USERPROFILE%\.niubash" & type nul >> "%USERPROFILE%\.niubash\.setup-done"'
 
 [tools."github:unixwin/niubash".platforms]
 windows-arm64 = { asset_pattern = "niubash-v*-win-arm64.7z" }
