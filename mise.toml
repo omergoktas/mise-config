@@ -72,6 +72,8 @@ windows-x64 = { asset_pattern = "dugite-native-v*-windows-x64.tar.gz", bin_path 
 [tools."github:unixwin/niubash"]
 version = "1.5.1"
 os = ["windows"]
+strip_components = 1
+bin_path = "winuxcmd/bin"
 
 [tools."github:unixwin/niubash".platforms]
 windows-arm64 = { asset_pattern = "niubash-v*-win-arm64.7z" }
@@ -235,17 +237,3 @@ dir = "{{cwd}}"
 raw = true
 raw_args = true
 run = "fnox exec --only ELEVENLABS_API_KEY --only GEMINI_API_KEY -- python3"
-
-[tasks.translate]
-description = "Translate an AtQt project's new and changed texts into every language, such as `mise run translate macos-arm64-debug`"
-usage = 'arg "<preset>" help="A configure preset of the project"'
-dir = "{{cwd}}"
-run = 'cmake --preset "{{usage.preset}}" -DATQT_TRANSLATION_ENABLED=TRUE && cmake --build "build/{{usage.preset}}" --target atqt_translate'
-
-# AtQt's translator reads the Claude API key as ATQT_TRANSLATION_API_KEY. mise
-# fetches CLAUDE_API_KEY from fnox when this task runs inside a project that
-# declares [secrets.fnox], renames it here, and redacts it automatically.
-[tasks.translate.env]
-ATQT_TRANSLATION_API_URL = "https://api.anthropic.com/v1/messages"
-ATQT_TRANSLATION_MODEL = "claude-opus-5-5"
-ATQT_TRANSLATION_API_KEY = "{{ secrets.CLAUDE_API_KEY }}"
