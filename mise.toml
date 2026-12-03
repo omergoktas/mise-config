@@ -74,7 +74,7 @@ version = "1.5.1"
 os = ["windows"]
 strip_components = 1
 bin_path = "winuxcmd/bin"
-postinstall = 'if not exist "%USERPROFILE%\.niubash" mkdir "%USERPROFILE%\.niubash" & type nul >> "%USERPROFILE%\.niubash\.setup-done"'
+postinstall = '(if not exist "%USERPROFILE%\.niubash" mkdir "%USERPROFILE%\.niubash") & type nul >> "%USERPROFILE%\.niubash\.setup-done" & (echo HISTFILE=${USERPROFILE}/.bash_history& echo NIU_UPDATE_CHECK=0& echo NIU_RC_POLICY=bashrc-fallback) > "%MISE_TOOL_INSTALL_PATH%\.env"'
 
 [tools."github:unixwin/niubash".platforms]
 windows-arm64 = { asset_pattern = "niubash-v*-win-arm64.7z" }
@@ -113,9 +113,8 @@ windows-x64 = { url = "https://frippery.org/files/busybox/busybox-w64-{{ version
 "dnf:xxd" = "latest"
 
 [env]
+_.file = { path = '''{% if os() == "windows" and tools["github:unixwin/niubash"] is defined %}{{ tools["github:unixwin/niubash"].path | replace(from='\\', to='/') }}/.env{% endif %}''', tools = true, expand = true }
 RUFF_CACHE_DIR = '''{{ xdg_cache_home | replace(from='\\', to='/') }}/ruff'''
-NIU_UPDATE_CHECK = "0"
-NIU_RC_POLICY = "bashrc-fallback"
 # fnox's global file, with the secrets of these tasks, lives in this folder's
 # fnox/ subfolder, since fnox calls it config.toml, a name mise reads here as
 # its own; beside it the developer's age key, which opens fnox's secrets, the
