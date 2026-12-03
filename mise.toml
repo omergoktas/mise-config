@@ -110,6 +110,7 @@ windows-x64 = { url = "https://frippery.org/files/busybox/busybox-w64-{{ version
 [env]
 RUFF_CACHE_DIR = "{{ xdg_cache_home }}/ruff"
 NIU_UPDATE_CHECK = "0"
+NIU_RC_POLICY = "bashrc-fallback"
 # fnox's global file, with the secrets of these tasks, lives in this folder's
 # fnox/ subfolder, since fnox calls it config.toml, a name mise reads here as
 # its own; beside it the developer's age key, which opens fnox's secrets, the
