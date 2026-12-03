@@ -1,5 +1,7 @@
 # Copyright © 2026 Ömer Göktaş. Licensed under the MIT License.
 
+default_provider = "age"
+
 [providers.age]
 type = "age"
 

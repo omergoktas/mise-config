@@ -108,15 +108,13 @@ windows-x64 = { url = "https://frippery.org/files/busybox/busybox-w64-{{ version
 "dnf:xxd" = "latest"
 
 [env]
-RUFF_CACHE_DIR = "{{ xdg_cache_home }}/ruff"
-NIU_UPDATE_CHECK = "0"
-NIU_RC_POLICY = "bashrc-fallback"
+RUFF_CACHE_DIR = '''{{ xdg_cache_home | replace(from='\\', to='/') }}/ruff'''
 # fnox's global file, with the secrets of these tasks, lives in this folder's
 # fnox/ subfolder, since fnox calls it config.toml, a name mise reads here as
 # its own; beside it the developer's age key, which opens fnox's secrets, the
 # project's and these tasks' alike.
-FNOX_CONFIG_DIR = "{{ xdg_config_home }}/mise/fnox"
-FNOX_AGE_KEY_FILE = "{{ xdg_config_home }}/mise/fnox/keys/age-og.txt"
+FNOX_CONFIG_DIR = '''{{ xdg_config_home | replace(from='\\', to='/') }}/mise/fnox'''
+FNOX_AGE_KEY_FILE = '''{{ xdg_config_home | replace(from='\\', to='/') }}/mise/fnox/keys/age-og.txt'''
 # Colors in every program's output, also in the pipes Ninja runs build steps
 # through, and in CMake's own diagnostics. gh then colors even the JSON it
 # writes into a pipe, and NO_COLOR does not stop it: a command whose output a
@@ -130,7 +128,7 @@ ATQT_TOOLS_DEBUG_HARDENING_ENABLED = "TRUE"
 tools = true
 value = '''
 {%- if tools["http:git"] is defined -%}
-  {{ tools["http:git"].path }}/
+  {{ tools["http:git"].path | replace(from='\\', to='/') }}/
   {%- if os() == "windows" -%}{{ arch(arm64="clangarm64", x64="mingw64") }}/{%- endif -%}
   libexec/git-core
 {%- endif -%}
@@ -140,7 +138,7 @@ value = '''
 tools = true
 value = '''
 {%- if tools["http:git"] is defined -%}
-  {{ tools["http:git"].path }}/
+  {{ tools["http:git"].path | replace(from='\\', to='/') }}/
   {%- if os() == "windows" -%}{{ arch(arm64="clangarm64", x64="mingw64") }}/{%- endif -%}
   share/git-core/templates
 {%- endif -%}
@@ -150,7 +148,7 @@ value = '''
 tools = true
 value = '''
 {%- if tools["http:git"] is defined -%}
-  {{ tools["http:git"].path }}/etc/gitconfig
+  {{ tools["http:git"].path | replace(from='\\', to='/') }}/etc/gitconfig
 {%- endif -%}
 '''
 
@@ -225,11 +223,13 @@ arg "<host>" help="a host of remotes.conf, such as linux-box, windows-box or kok
 arg "<folder>" help="the folder on the host, relative to its home folder, made if missing"
 arg "<files>..." help="the files or folders here to upload"
 '''
-run = 'tssh -F "{{xdg_config_home}}/mise/remotes.conf"{% for file in usage.files %} --upload-file "{{file}}"{% endfor %} {{usage.host}} "mkdir -p {{usage.folder}} && trz -y -d {{usage.folder}}"'
+run = '''tssh -F "{{xdg_config_home}}/mise/remotes.conf"{% for file in usage.files %} --upload-file "{{file}}"{% endfor %} "{{usage.host}}" "mkdir -p '{{usage.folder}}' && trz -y -d '{{usage.folder}}'"'''
 
 [tasks.sound]
 description = "Run a Python script with the sound services' keys, such as `mise run sound make_sounds.py`"
 dir = "{{cwd}}"
+raw = true
+raw_args = true
 run = "fnox exec --only ELEVENLABS_API_KEY --only GEMINI_API_KEY -- python3"
 
 [tasks.translate]
