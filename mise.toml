@@ -6,7 +6,7 @@
 # runs its program through `fnox exec --only <NAME>`. A project's own mise files
 # hold only what its build needs. README.md says what each part is for.
 
-min_version = "2026.11.10"
+min_version = "2026.12.2"
 
 [settings]
 experimental = true
@@ -17,6 +17,7 @@ use_versions_host_track = false
 lockfile_platforms = ["linux-x64", "linux-arm64", "macos-x64", "macos-arm64", "windows-x64", "windows-arm64"]
 paranoid = ["config"]
 shims_dir = "~/.local/share/mise/bin"
+shims.untrusted_config = "skip"
 trusted_config_paths = ["~/Projeler/Yastik"]
 
 [tool_config]
@@ -45,35 +46,36 @@ android-sdk = { version = "23.0", lazy = true }
 "conda:tree" = { version = "2.3.2", os = ["macos", "linux"] }
 
 # aria2's own Windows build, which conda-forge lacks.
-[tools."http:aria2"]
+[tools."github:aria2/aria2"]
 version = "1.37.0"
+version_prefix = "release-"
 os = ["windows/x64"]
 
-[tools."http:aria2".platforms]
-windows-x64 = { url = "https://github.com/aria2/aria2/releases/download/release-{{ version }}/aria2-{{ version }}-win-64bit-build1.zip" }
+[tools."github:aria2/aria2".platforms]
+windows-x64 = { asset_pattern = "aria2-*-win-64bit-build1.zip" }
 
-[tools."http:git"]
+[tools."github:desktop/dugite-native"]
 version = "2.56.1"
 
-[tools."http:git".platforms]
-macos-arm64 = { url = "https://github.com/desktop/dugite-native/releases/download/v{{ version }}/dugite-native-v{{ version }}-238326e-macOS-arm64.tar.gz", bin_path = "bin" }
-macos-x64 = { url = "https://github.com/desktop/dugite-native/releases/download/v{{ version }}/dugite-native-v{{ version }}-238326e-macOS-x64.tar.gz", bin_path = "bin" }
-linux-arm64 = { url = "https://github.com/desktop/dugite-native/releases/download/v{{ version }}/dugite-native-v{{ version }}-238326e-ubuntu-arm64.tar.gz", bin_path = "bin" }
-linux-x64 = { url = "https://github.com/desktop/dugite-native/releases/download/v{{ version }}/dugite-native-v{{ version }}-238326e-ubuntu-x64.tar.gz", bin_path = "bin" }
-windows-arm64 = { url = "https://github.com/desktop/dugite-native/releases/download/v{{ version }}/dugite-native-v{{ version }}-238326e-windows-arm64.tar.gz", bin_path = "cmd" }
-windows-x64 = { url = "https://github.com/desktop/dugite-native/releases/download/v{{ version }}/dugite-native-v{{ version }}-238326e-windows-x64.tar.gz", bin_path = "cmd" }
+[tools."github:desktop/dugite-native".platforms]
+macos-arm64 = { asset_pattern = "dugite-native-v*-macOS-arm64.tar.gz", bin_path = "bin" }
+macos-x64 = { asset_pattern = "dugite-native-v*-macOS-x64.tar.gz", bin_path = "bin" }
+linux-arm64 = { asset_pattern = "dugite-native-v*-ubuntu-arm64.tar.gz", bin_path = "bin" }
+linux-x64 = { asset_pattern = "dugite-native-v*-ubuntu-x64.tar.gz", bin_path = "bin" }
+windows-arm64 = { asset_pattern = "dugite-native-v*-windows-arm64.tar.gz", bin_path = "cmd" }
+windows-x64 = { asset_pattern = "dugite-native-v*-windows-x64.tar.gz", bin_path = "cmd" }
 
 # Windows' bash: niubash, a native shell, and BusyBox for the commands it
 # lacks, hard-linked by name into BusyBox's links folder, the one folder mise
 # puts on PATH. BusyBox's unzip is left out: it writes outside its target.
 # Claude Code finds niubash through its bash shim (shims_dir above).
-[tools."http:niubash"]
+[tools."github:unixwin/niubash"]
 version = "1.5.1"
 os = ["windows"]
 
-[tools."http:niubash".platforms]
-windows-arm64 = { url = "https://github.com/unixwin/niubash/releases/download/v{{ version }}/niubash-v{{ version }}-win-arm64.7z" }
-windows-x64 = { url = "https://github.com/unixwin/niubash/releases/download/v{{ version }}/niubash-v{{ version }}-win-x64.7z" }
+[tools."github:unixwin/niubash".platforms]
+windows-arm64 = { asset_pattern = "niubash-v*-win-arm64.7z" }
+windows-x64 = { asset_pattern = "niubash-v*-win-x64.7z" }
 
 [tools."http:busybox-w32"]
 version = "FRP-6354-g5f09fb446"
@@ -129,8 +131,8 @@ ATQT_TOOLS_DEBUG_HARDENING_ENABLED = "TRUE"
 [env.GIT_EXEC_PATH]
 tools = true
 value = '''
-{%- if tools["http:git"] is defined -%}
-  {{ tools["http:git"].path | replace(from='\\', to='/') }}/
+{%- if tools["github:desktop/dugite-native"] is defined -%}
+  {{ tools["github:desktop/dugite-native"].path | replace(from='\\', to='/') }}/
   {%- if os() == "windows" -%}{{ arch(arm64="clangarm64", x64="mingw64") }}/{%- endif -%}
   libexec/git-core
 {%- endif -%}
@@ -139,8 +141,8 @@ value = '''
 [env.GIT_TEMPLATE_DIR]
 tools = true
 value = '''
-{%- if tools["http:git"] is defined -%}
-  {{ tools["http:git"].path | replace(from='\\', to='/') }}/
+{%- if tools["github:desktop/dugite-native"] is defined -%}
+  {{ tools["github:desktop/dugite-native"].path | replace(from='\\', to='/') }}/
   {%- if os() == "windows" -%}{{ arch(arm64="clangarm64", x64="mingw64") }}/{%- endif -%}
   share/git-core/templates
 {%- endif -%}
@@ -149,8 +151,8 @@ value = '''
 [env.GIT_CONFIG_SYSTEM]
 tools = true
 value = '''
-{%- if tools["http:git"] is defined -%}
-  {{ tools["http:git"].path | replace(from='\\', to='/') }}/etc/gitconfig
+{%- if tools["github:desktop/dugite-native"] is defined -%}
+  {{ tools["github:desktop/dugite-native"].path | replace(from='\\', to='/') }}/etc/gitconfig
 {%- endif -%}
 '''
 
@@ -241,9 +243,9 @@ dir = "{{cwd}}"
 run = 'cmake --preset "{{usage.preset}}" -DATQT_TRANSLATION_ENABLED=TRUE && cmake --build "build/{{usage.preset}}" --target atqt_translate'
 
 # AtQt's translator reads the Claude API key as ATQT_TRANSLATION_API_KEY. mise
-# asks fnox for it only when this task runs, and prints it as [redacted]. Never
-# give exec() a cache_key: mise would keep the key in its cache folder.
+# fetches CLAUDE_API_KEY from fnox when this task runs inside a project that
+# declares [secrets.fnox], renames it here, and redacts it automatically.
 [tasks.translate.env]
 ATQT_TRANSLATION_API_URL = "https://api.anthropic.com/v1/messages"
 ATQT_TRANSLATION_MODEL = "claude-opus-5-5"
-ATQT_TRANSLATION_API_KEY = { value = "{{ exec(command='fnox get CLAUDE_API_KEY') }}", redact = true }
+ATQT_TRANSLATION_API_KEY = "{{ secrets.CLAUDE_API_KEY }}"
