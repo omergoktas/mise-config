@@ -35,7 +35,7 @@ tombi = "1.11.2"
 "pipx:copier" = "9.19.1"
 tssh = "0.1.27"
 trzsz-go = "1.2.0"
-fnox = "1.50.0"
+fnox = "1.51.0"
 android-sdk = { version = "23.0", lazy = true }
 "conda:include-what-you-use" = { version = "0.27", os = ["macos", "linux", "windows/x64"] }
 # conda-forge's builds. None has a Windows ARM64 build mise can install,
@@ -109,6 +109,8 @@ windows-x64 = { url = "https://frippery.org/files/busybox/busybox-w64-{{ version
 
 [env]
 RUFF_CACHE_DIR = '''{{ xdg_cache_home | replace(from='\\', to='/') }}/ruff'''
+NIU_UPDATE_CHECK = "0"
+NIU_RC_POLICY = "bashrc-fallback"
 # fnox's global file, with the secrets of these tasks, lives in this folder's
 # fnox/ subfolder, since fnox calls it config.toml, a name mise reads here as
 # its own; beside it the developer's age key, which opens fnox's secrets, the

@@ -1,5 +1,0 @@
-# Copyright © 2026 Ömer Göktaş. Licensed under the MIT License.
-
-# Enable OS-scoped config files such as mise.windows.toml (mise's default from
-# 2027.6.0).
-auto_env = true

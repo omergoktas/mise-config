@@ -1,7 +1,0 @@
-# Copyright © 2026 Ömer Göktaş. Licensed under the MIT License.
-
-# Windows-only environment variables for niubash, loaded automatically via
-# auto_env = true in miserc.toml.
-[env]
-NIU_UPDATE_CHECK = "0"
-NIU_RC_POLICY = "bashrc-fallback"
