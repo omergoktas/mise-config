@@ -168,8 +168,8 @@ GIT_CONFIG_VALUE_1 = '!f() { test "$1" = get && echo username=x-access-token && 
 
 # mise bootstrap runs this task last, after the global tools are installed.
 [tasks.bootstrap]
-description = "Clone your projects and install the Android emulator's parts, as `mise bootstrap` does last"
-run = ["mise run projects", "mise run android-tools"]
+description = "Install the Android emulator's parts, as `mise bootstrap` does last"
+run = "mise run android-tools"
 
 [tasks.gh]
 description = "Run GitHub's gh with your token, such as `mise run gh run list`"
