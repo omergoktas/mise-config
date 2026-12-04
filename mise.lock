@@ -292,7 +292,7 @@ checksum = "sha256:8307d1893da5f6b56bac3c8068e775c08875f3569a97ab9219d33eb3c4015
 
 [[tools.android-sdk]]
 version = "23.0"
-backend = "vfox:jdx/vfox-android-sdk"
+backend = "vfox:android-sdk"
 specifiers = ["23.0"]
 
 [tools.android-sdk."platforms.linux-arm64"]
@@ -318,6 +318,62 @@ url = "https://dl.google.com/android/repository/commandlinetools-win-16111833_la
 [tools.android-sdk."platforms.windows-x64"]
 checksum = "sha256:e5885e2e59038c0778a85fc19f01de7ce7c567c105553f7617b936b1e0e87b2b"
 url = "https://dl.google.com/android/repository/commandlinetools-win-16111833_latest.zip"
+
+[[tools.clangd]]
+version = "23.1.5"
+backend = "github:omergoktas/llvm-minimal"
+specifiers = ["23.1.5"]
+
+[tools.clangd.options]
+asset_pattern = "llvm-minimal-clangd-*-linux-arm64.tar.xz"
+
+[tools.clangd."platforms.linux-arm64"]
+checksum = "sha256:1fce68e95b2b959ac8b033184c4bdb0333af69235759932ac9fa8e345c7ad05e"
+url = "https://github.com/omergoktas/llvm-minimal/releases/download/v23.1.5/llvm-minimal-clangd-23.1.5-linux-arm64.tar.xz"
+url_api = "https://api.github.com/repos/omergoktas/llvm-minimal/releases/assets/829921303"
+provenance = "github-attestations"
+
+[[tools.clangd]]
+version = "23.1.5"
+backend = "github:omergoktas/llvm-minimal"
+specifiers = ["23.1.5"]
+
+[tools.clangd.options]
+asset_pattern = "llvm-minimal-clangd-*-linux-amd64.tar.xz"
+
+[tools.clangd."platforms.linux-x64"]
+checksum = "sha256:0d7c540d7da8243e75cc471e997e5bf2593038fde70bac51330c9388323683f6"
+url = "https://github.com/omergoktas/llvm-minimal/releases/download/v23.1.5/llvm-minimal-clangd-23.1.5-linux-amd64.tar.xz"
+url_api = "https://api.github.com/repos/omergoktas/llvm-minimal/releases/assets/829921294"
+provenance = "github-attestations"
+
+[[tools.clangd]]
+version = "23.1.5"
+backend = "github:omergoktas/llvm-minimal"
+specifiers = ["23.1.5"]
+
+[tools.clangd.options]
+asset_pattern = "llvm-minimal-clangd-*-windows-arm64.tar.xz"
+
+[tools.clangd."platforms.windows-arm64"]
+checksum = "sha256:bafe09a77520523be5e9930c97d84b428e960c17415ae0bb630d542f1c22cfc9"
+url = "https://github.com/omergoktas/llvm-minimal/releases/download/v23.1.5/llvm-minimal-clangd-23.1.5-windows-arm64.tar.xz"
+url_api = "https://api.github.com/repos/omergoktas/llvm-minimal/releases/assets/829921293"
+provenance = "github-attestations"
+
+[[tools.clangd]]
+version = "23.1.5"
+backend = "github:omergoktas/llvm-minimal"
+specifiers = ["23.1.5"]
+
+[tools.clangd.options]
+asset_pattern = "llvm-minimal-clangd-*-windows-amd64.tar.xz"
+
+[tools.clangd."platforms.windows-x64"]
+checksum = "sha256:218db30c5c7779a4fdcfa4b79e867c869cf6afa600cce30ceb5d24b300eb60c1"
+url = "https://github.com/omergoktas/llvm-minimal/releases/download/v23.1.5/llvm-minimal-clangd-23.1.5-windows-amd64.tar.xz"
+url_api = "https://api.github.com/repos/omergoktas/llvm-minimal/releases/assets/829921295"
+provenance = "github-attestations"
 
 [[tools."conda:aria2"]]
 version = "1.37.0"

@@ -23,6 +23,12 @@ trusted_config_paths = ["~/Projeler/Yastik"]
 [tool_config]
 locked = true
 
+# The user's own plugin for the Android SDK, pinned by its commit's archive,
+# which needs no git. A project that pins the same plugin shares the one SDK
+# folder with this file, so keep both pins on the same commit.
+[plugins]
+android-sdk = "https://github.com/omergoktas/mise-android-sdk/archive/6d4b2f891346c2329af2c9242abfbee8a5e5c97b.zip"
+
 [tools]
 python = "3.12.16"
 uv = "0.13.7"
@@ -37,13 +43,30 @@ tombi = "1.11.2"
 tssh = "0.1.27"
 trzsz-go = "1.2.0"
 fnox = "1.51.0"
-android-sdk = { version = "23.0", lazy = true }
 "conda:include-what-you-use" = { version = "0.27", os = ["macos", "linux", "windows/x64"] }
 # conda-forge's builds. None has a Windows ARM64 build mise can install,
 # conda-forge has no aria2 or tree for Windows, and Windows has its own tree.
 "conda:aria2" = { version = "1.37.0", os = ["macos", "linux"] }
 "conda:benchmark" = { version = "1.10.0", os = ["macos", "linux", "windows/x64"] }
 "conda:tree" = { version = "2.3.2", os = ["macos", "linux"] }
+
+# The Android SDK with what testing an Android app needs: platform-tools with
+# adb, and the emulator with one system image for this machine's CPU. Google
+# ships the emulator for macOS and for x86-64 Linux and Windows alone, and
+# nothing that runs on ARM64 Linux, so Windows ARM64 gets platform-tools alone
+# and ARM64 Linux the command-line tools alone. Lazy, so only the bootstrap
+# task and a call of one of its programs install it.
+[tools.android-sdk]
+version = "23.0"
+lazy = true
+packages = '''
+{%- if os() == "linux" and arch() == "arm64" -%}
+{%- elif os() == "windows" and arch() == "arm64" -%}
+platform-tools
+{%- else -%}
+platform-tools emulator system-images;android-37.0;google_apis;{{ arch(x64="x86_64", arm64="arm64-v8a") }}
+{%- endif -%}
+'''
 
 # aria2's own Windows build, which conda-forge lacks.
 [tools."github:aria2/aria2"]
@@ -89,6 +112,28 @@ postinstall = 'for %f in ("%MISE_TOOL_INSTALL_PATH%\links\busybox-w64*.exe") do 
 [tools."http:busybox-w32".platforms]
 windows-arm64 = { url = "https://frippery.org/files/busybox/busybox-w64a-{{ version }}.exe" }
 windows-x64 = { url = "https://frippery.org/files/busybox/busybox-w64-{{ version }}.exe" }
+
+# clangd, the C++ language server that editors run, from llvm-minimal's clangd
+# archives, which no build needs and CI never downloads. LLVM builds none for
+# macOS on AMD64, so macOS keeps Xcode's, which /usr/bin/clangd starts for the
+# Xcode that DEVELOPER_DIR names.
+[tools.clangd]
+version = "23.1.5"
+os = ["linux", "windows"]
+strip_components = 1
+bin_path = "bin"
+
+[tools.clangd.platforms]
+linux-arm64 = { asset_pattern = "llvm-minimal-clangd-*-linux-arm64.tar.xz" }
+linux-x64 = { asset_pattern = "llvm-minimal-clangd-*-linux-amd64.tar.xz" }
+windows-arm64 = { asset_pattern = "llvm-minimal-clangd-*-windows-arm64.tar.xz" }
+windows-x64 = { asset_pattern = "llvm-minimal-clangd-*-windows-amd64.tar.xz" }
+
+# clangd is llvm-minimal under a name of its own, which keeps it apart from the
+# build archive that projects install as github:omergoktas/llvm-minimal, with
+# an install folder of its own.
+[tool_alias]
+clangd = "github:omergoktas/llvm-minimal"
 
 # The basic commands that Windows, with niubash and BusyBox, and macOS both
 # have, and that a bare Rocky Linux 10 lacks. mise bootstrap installs them
@@ -172,8 +217,8 @@ GIT_CONFIG_VALUE_1 = '!f() { test "$1" = get && echo username=x-access-token && 
 
 # mise bootstrap runs this task last, after the global tools are installed.
 [tasks.bootstrap]
-description = "Install the Android emulator's parts, as `mise bootstrap` does last"
-run = "mise run android-tools"
+description = "Install the Android SDK with its emulator's parts, as `mise bootstrap` does last"
+run = "mise install android-sdk"
 
 [tasks.gh]
 description = "Run GitHub's gh with your token, such as `mise run gh run list`"
