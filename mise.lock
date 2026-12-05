@@ -712,6 +712,84 @@ url = "https://github.com/cli/cli/releases/download/v2.103.3/gh_2.103.3_windows_
 url_api = "https://api.github.com/repos/cli/cli/releases/assets/679195750"
 provenance = "github-attestations"
 
+[[tools."github:VSCodium/vscodium"]]
+version = "1.143.17232"
+backend = "github:VSCodium/vscodium"
+specifiers = ["1.143.17232"]
+
+[tools."github:VSCodium/vscodium".options]
+asset_pattern = "VSCodium-linux-arm64-*.tar.gz"
+
+[tools."github:VSCodium/vscodium"."platforms.linux-arm64"]
+checksum = "sha256:9f270ae242561812acd02be9cf5c13c848da359b356327adfe44b815a9532309"
+url = "https://github.com/VSCodium/vscodium/releases/download/1.143.17232/VSCodium-linux-arm64-1.143.17232.tar.gz"
+url_api = "https://api.github.com/repos/VSCodium/vscodium/releases/assets/684463216"
+
+[[tools."github:VSCodium/vscodium"]]
+version = "1.143.17232"
+backend = "github:VSCodium/vscodium"
+specifiers = ["1.143.17232"]
+
+[tools."github:VSCodium/vscodium".options]
+asset_pattern = "VSCodium-linux-x64-*.tar.gz"
+
+[tools."github:VSCodium/vscodium"."platforms.linux-x64"]
+checksum = "sha256:ca1895aa040bd91a09c709d79eac7862d8c1aa0237fdc25b503deeb8bcd87efd"
+url = "https://github.com/VSCodium/vscodium/releases/download/1.143.17232/VSCodium-linux-x64-1.143.17232.tar.gz"
+url_api = "https://api.github.com/repos/VSCodium/vscodium/releases/assets/684484790"
+
+[[tools."github:VSCodium/vscodium"]]
+version = "1.143.17232"
+backend = "github:VSCodium/vscodium"
+specifiers = ["1.143.17232"]
+
+[tools."github:VSCodium/vscodium".options]
+asset_pattern = "VSCodium-darwin-arm64-*.zip"
+
+[tools."github:VSCodium/vscodium"."platforms.macos-arm64"]
+checksum = "sha256:ade8f5e0ebf47e5ea9e2478844f150c68e43def192b6f8be05d0329d25ec0917"
+url = "https://github.com/VSCodium/vscodium/releases/download/1.143.17232/VSCodium-darwin-arm64-1.143.17232.zip"
+url_api = "https://api.github.com/repos/VSCodium/vscodium/releases/assets/684489107"
+
+[[tools."github:VSCodium/vscodium"]]
+version = "1.143.17232"
+backend = "github:VSCodium/vscodium"
+specifiers = ["1.143.17232"]
+
+[tools."github:VSCodium/vscodium".options]
+asset_pattern = "VSCodium-darwin-x64-*.zip"
+
+[tools."github:VSCodium/vscodium"."platforms.macos-x64"]
+checksum = "sha256:6f11e188a16decf417623a94593370ee87fc40445d09c0ff49e30af57a5087f5"
+url = "https://github.com/VSCodium/vscodium/releases/download/1.143.17232/VSCodium-darwin-x64-1.143.17232.zip"
+url_api = "https://api.github.com/repos/VSCodium/vscodium/releases/assets/684575194"
+
+[[tools."github:VSCodium/vscodium"]]
+version = "1.143.17232"
+backend = "github:VSCodium/vscodium"
+specifiers = ["1.143.17232"]
+
+[tools."github:VSCodium/vscodium".options]
+asset_pattern = "VSCodium-win32-arm64-*.zip"
+
+[tools."github:VSCodium/vscodium"."platforms.windows-arm64"]
+checksum = "sha256:fa90eb32767212403885e01aa1b8b872ed786fa000e6ef96570f95ffbc8bb3eb"
+url = "https://github.com/VSCodium/vscodium/releases/download/1.143.17232/VSCodium-win32-arm64-1.143.17232.zip"
+url_api = "https://api.github.com/repos/VSCodium/vscodium/releases/assets/684593455"
+
+[[tools."github:VSCodium/vscodium"]]
+version = "1.143.17232"
+backend = "github:VSCodium/vscodium"
+specifiers = ["1.143.17232"]
+
+[tools."github:VSCodium/vscodium".options]
+asset_pattern = "VSCodium-win32-x64-*.zip"
+
+[tools."github:VSCodium/vscodium"."platforms.windows-x64"]
+checksum = "sha256:a1090868af8ac0ac04c22d79fdd02246fa115a78daf38a741d8db06df1753c1d"
+url = "https://github.com/VSCodium/vscodium/releases/download/1.143.17232/VSCodium-win32-x64-1.143.17232.zip"
+url_api = "https://api.github.com/repos/VSCodium/vscodium/releases/assets/684578339"
+
 [[tools."github:aria2/aria2"]]
 version = "1.37.0"
 backend = "github:aria2/aria2"
@@ -851,6 +929,38 @@ url = "https://frippery.org/files/busybox/busybox-w64a-FRP-6354-g5f09fb446.exe"
 checksum = "sha256:95343c871869cc0ab57ecec26b2f9af0370eb9c954f7e5ddd017163e4e0d09a0"
 url = "https://frippery.org/files/busybox/busybox-w64-FRP-6354-g5f09fb446.exe"
 
+[[tools."http:qtcreator"]]
+version = "21.0.0"
+backend = "http:qtcreator"
+specifiers = ["21.0.0"]
+
+[tools."http:qtcreator".options]
+format = "raw"
+
+[tools."http:qtcreator"."platforms.linux-arm64"]
+checksum = "sha256:23c062adf873f8c2600b7321761e296b95c52262043431c72be940f5d6aa2936"
+url = "https://download.qt.io/official_releases/qtcreator/21.0/21.0.0/installer_source/linux_arm64/qtcreator.7z"
+
+[tools."http:qtcreator"."platforms.linux-x64"]
+checksum = "sha256:03df9b400d83c1122a73a7df213f2ab95d3ef209ed93d0a3ca57b526e9bbfe60"
+url = "https://download.qt.io/official_releases/qtcreator/21.0/21.0.0/installer_source/linux_x64/qtcreator.7z"
+
+[tools."http:qtcreator"."platforms.macos-arm64"]
+checksum = "sha256:e58e41c36c120cebab12cd07dd7bb4220b3333a9668cd1eb940a8660da7538f5"
+url = "https://download.qt.io/official_releases/qtcreator/21.0/21.0.0/installer_source/mac_x64/qtcreator-signed.7z"
+
+[tools."http:qtcreator"."platforms.macos-x64"]
+checksum = "sha256:e58e41c36c120cebab12cd07dd7bb4220b3333a9668cd1eb940a8660da7538f5"
+url = "https://download.qt.io/official_releases/qtcreator/21.0/21.0.0/installer_source/mac_x64/qtcreator-signed.7z"
+
+[tools."http:qtcreator"."platforms.windows-arm64"]
+checksum = "sha256:54bc0888251d41b9613e092887b5388d51a8395da177c087e8968cd71f1b5a34"
+url = "https://download.qt.io/official_releases/qtcreator/21.0/21.0.0/installer_source/windows_arm64/qtcreator.7z"
+
+[tools."http:qtcreator"."platforms.windows-x64"]
+checksum = "sha256:87c4cc1a92a59ee7cc5fa8d8ab6255eb4996934fb397c8e36c4c6e6dfefb9af6"
+url = "https://download.qt.io/official_releases/qtcreator/21.0/21.0.0/installer_source/windows_x64/qtcreator.7z"
+
 [[tools.jactionlint]]
 version = "2.6.0"
 backend = "packslip:github.com/jdx/jactionlint"
@@ -891,6 +1001,41 @@ checksum = "sha256:e939dd8c0eeeb620e70d30aa9aa21c671be078876660a831a82d07e372f0f
 url = "https://github.com/jdx/jactionlint/releases/download/v2.6.0/jactionlint_2.6.0_windows_amd64.zip"
 signer = "sigstore-oidc:https://github.com/jdx/jactionlint/.github/workflows/release.yaml"
 repository_ids = { repository = "1404951382" }
+
+[[tools.micro]]
+version = "2.0.15"
+backend = "aqua:micro-editor/micro"
+specifiers = ["2.0.15"]
+
+[tools.micro."platforms.linux-arm64"]
+checksum = "sha256:5ca127857bf5500be3879f1a70b27556e737a49da04a1be5334de9e8e8781ad9"
+url = "https://github.com/micro-editor/micro/releases/download/v2.0.15/micro-2.0.15-linux-arm64.tar.gz"
+url_api = "https://api.github.com/repos/micro-editor/micro/releases/assets/334842990"
+
+[tools.micro."platforms.linux-x64"]
+checksum = "sha256:267d238eac1e26ed053d13d4d48bd421b87f9eb538b604f0b2f74a85598b6cc2"
+url = "https://github.com/micro-editor/micro/releases/download/v2.0.15/micro-2.0.15-linux64-static.tar.gz"
+url_api = "https://api.github.com/repos/micro-editor/micro/releases/assets/334842982"
+
+[tools.micro."platforms.macos-arm64"]
+checksum = "sha256:2ff285cc49f2ac3f7a6e9110e2dabd3c848b73eed56a8396d627c0af80a34624"
+url = "https://github.com/micro-editor/micro/releases/download/v2.0.15/micro-2.0.15-macos-arm64.tar.gz"
+url_api = "https://api.github.com/repos/micro-editor/micro/releases/assets/334842985"
+
+[tools.micro."platforms.macos-x64"]
+checksum = "sha256:d765b9bdd6478c4f5a3cbd5a93ebe7bab2b9cec30b5350016975cf1045855cee"
+url = "https://github.com/micro-editor/micro/releases/download/v2.0.15/micro-2.0.15-osx.tar.gz"
+url_api = "https://api.github.com/repos/micro-editor/micro/releases/assets/334842967"
+
+[tools.micro."platforms.windows-arm64"]
+checksum = "sha256:90635c53c11aa2a0d997f5e3ed43528877740725500207640b29551cef18479b"
+url = "https://github.com/micro-editor/micro/releases/download/v2.0.15/micro-2.0.15-win64.zip"
+url_api = "https://api.github.com/repos/micro-editor/micro/releases/assets/334842961"
+
+[tools.micro."platforms.windows-x64"]
+checksum = "sha256:90635c53c11aa2a0d997f5e3ed43528877740725500207640b29551cef18479b"
+url = "https://github.com/micro-editor/micro/releases/download/v2.0.15/micro-2.0.15-win64.zip"
+url_api = "https://api.github.com/repos/micro-editor/micro/releases/assets/334842961"
 
 [[tools.pinact]]
 version = "5.0.2"

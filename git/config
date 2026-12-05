@@ -1,0 +1,29 @@
+# Copyright © 2026 Ömer Göktaş. Licensed under the MIT License.
+
+# Ömer's own git settings, which git reads in place of ~/.gitconfig, since
+# GIT_CONFIG_GLOBAL in the global mise file names this file. The editor git
+# opens is micro, through EDITOR in the same mise file.
+
+[user]
+	name = Ömer Göktaş
+	email = omer@omergoktas.com
+[core]
+	# No global ignore list: each repository's own .gitignore says what git
+	# leaves out, so a clone behaves the same on every machine. An empty value
+	# also keeps git from reading ~/.config/git/ignore, should a tool write it.
+	excludesFile =
+[init]
+	defaultBranch = master
+[merge]
+	tool = codium
+[mergetool "codium"]
+	cmd = codium --wait --merge \"$REMOTE\" \"$LOCAL\" \"$BASE\" \"$MERGED\"
+[diff]
+	tool = codium
+[difftool "codium"]
+	cmd = codium --wait --diff \"$LOCAL\" \"$REMOTE\"
+[filter "lfs"]
+	clean = git-lfs clean -- %f
+	smudge = git-lfs smudge -- %f
+	process = git-lfs filter-process
+	required = true

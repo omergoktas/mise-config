@@ -43,6 +43,7 @@ tombi = "1.11.2"
 tssh = "0.1.27"
 trzsz-go = "1.2.0"
 fnox = "1.51.0"
+micro = "2.0.15"
 "conda:include-what-you-use" = { version = "0.27", os = ["macos", "linux", "windows/x64"] }
 # conda-forge's builds. None has a Windows ARM64 build mise can install,
 # conda-forge has no aria2 or tree for Windows, and Windows has its own tree.
@@ -129,6 +130,53 @@ linux-x64 = { asset_pattern = "llvm-minimal-clangd-*-linux-amd64.tar.xz" }
 windows-arm64 = { asset_pattern = "llvm-minimal-clangd-*-windows-arm64.tar.xz" }
 windows-x64 = { asset_pattern = "llvm-minimal-clangd-*-windows-amd64.tar.xz" }
 
+# Qt Creator from The Qt Company's own archives, the one source built for all
+# six platforms, started as `qtcreator` everywhere. mise downloads and checks
+# each archive as a raw file, and the system's libarchive unpacks it, since
+# mise's own 7z unpacking drops symbolic links and executable bits: macOS's
+# tar, Windows' tar.exe, and bsdtar on Linux, which mise bootstrap installs.
+# Only a `launcher` folder with a `qtcreator` script goes on PATH, never Qt
+# Creator's own bin folder, whose helpers and, on Windows, Qt DLLs would
+# shadow a project's. macOS takes the signed, notarized app, which holds both
+# architectures. Windows adds the debuggers' archive, with the CDB extension
+# and LLDB, and the interrupt helpers, as Qt's installer does, each checked
+# against its SHA-256 before it is unpacked.
+[tools."http:qtcreator"]
+version = "21.0.0"
+format = "raw"
+bin = "qtcreator.7z"
+bin_path = "launcher"
+postinstall = '''
+{%- if os() == "macos" -%}
+cd "$MISE_TOOL_INSTALL_PATH" && mv launcher/qtcreator.7z . && /usr/bin/tar -xf qtcreator.7z && rm qtcreator.7z && printf '%s\n' '#!/bin/sh' 'exec "$(dirname "$0")/../Qt Creator.app/Contents/MacOS/Qt Creator" "$@"' > launcher/qtcreator && chmod +x launcher/qtcreator
+{%- elif os() == "linux" -%}
+cd "$MISE_TOOL_INSTALL_PATH" && mv launcher/qtcreator.7z . && bsdtar -xf qtcreator.7z && rm qtcreator.7z && printf '%s\n' '#!/bin/sh' 'exec "$(dirname "$0")/../bin/qtcreator" "$@"' > launcher/qtcreator && chmod +x launcher/qtcreator
+{%- elif os() == "windows" -%}
+cd /d "%MISE_TOOL_INSTALL_PATH%" && move launcher\qtcreator.7z . >nul && %SystemRoot%\System32\tar.exe -xf qtcreator.7z && del qtcreator.7z && (echo @"%~dp0..\bin\qtcreator.exe" %*)> launcher\qtcreator.cmd && for /f "tokens=1,2 delims=." %v in ("%MISE_TOOL_VERSION%") do @for %a in ("qtcreatorcdbext {{ arch(x64="0b38ca5fbebce9883f43a94d362a969df7b6b33c70ad3a6d358e15557c67c123", arm64="7d88e2abe0108bd0b21a4c68fdea78613c68ba9a1ece12f3a25f68a4b1e4b8c8") }}" "wininterrupt {{ arch(x64="c3c67151a3debfee5e572df6e7428696dca741e2460094a960e5df050656c36c", arm64="3edc8b7e78deb7ed10f35b3642699c010da737ebe4efaec3486b79a8a196df8e") }}") do @for /f "tokens=1,2" %b in (%a) do @((%SystemRoot%\System32\curl.exe -fsSLo %b.7z https://download.qt.io/official_releases/qtcreator/%v.%w/%MISE_TOOL_VERSION%/installer_source/windows_{{ arch() }}/%b.7z && %SystemRoot%\System32\certutil.exe -hashfile %b.7z SHA256 | %SystemRoot%\System32\findstr.exe /x /c:%c >nul && %SystemRoot%\System32\tar.exe -xf %b.7z && del %b.7z) || (del %b.7z 2>nul & echo %b.7z failed its download, checksum or unpacking 1>&2 & exit 1))
+{%- endif -%}
+'''
+
+[tools."http:qtcreator".platforms]
+macos-arm64 = { url = '''https://download.qt.io/official_releases/qtcreator/{{ version | split(pat=".") | slice(end=2) | join(sep=".") }}/{{ version }}/installer_source/mac_x64/qtcreator-signed.7z''' }
+macos-x64 = { url = '''https://download.qt.io/official_releases/qtcreator/{{ version | split(pat=".") | slice(end=2) | join(sep=".") }}/{{ version }}/installer_source/mac_x64/qtcreator-signed.7z''' }
+linux-arm64 = { url = '''https://download.qt.io/official_releases/qtcreator/{{ version | split(pat=".") | slice(end=2) | join(sep=".") }}/{{ version }}/installer_source/linux_arm64/qtcreator.7z''' }
+linux-x64 = { url = '''https://download.qt.io/official_releases/qtcreator/{{ version | split(pat=".") | slice(end=2) | join(sep=".") }}/{{ version }}/installer_source/linux_x64/qtcreator.7z''' }
+windows-arm64 = { url = '''https://download.qt.io/official_releases/qtcreator/{{ version | split(pat=".") | slice(end=2) | join(sep=".") }}/{{ version }}/installer_source/windows_arm64/qtcreator.7z''' }
+windows-x64 = { url = '''https://download.qt.io/official_releases/qtcreator/{{ version | split(pat=".") | slice(end=2) | join(sep=".") }}/{{ version }}/installer_source/windows_x64/qtcreator.7z''' }
+
+# VSCodium from its own releases for all six platforms, started as `codium`,
+# which git's settings in git/config also run as the merge and diff tool.
+[tools."github:VSCodium/vscodium"]
+version = "1.143.17232"
+
+[tools."github:VSCodium/vscodium".platforms]
+macos-arm64 = { asset_pattern = "VSCodium-darwin-arm64-*.zip", bin_path = "VSCodium.app/Contents/Resources/app/bin" }
+macos-x64 = { asset_pattern = "VSCodium-darwin-x64-*.zip", bin_path = "VSCodium.app/Contents/Resources/app/bin" }
+linux-arm64 = { asset_pattern = "VSCodium-linux-arm64-*.tar.gz", bin_path = "bin" }
+linux-x64 = { asset_pattern = "VSCodium-linux-x64-*.tar.gz", bin_path = "bin" }
+windows-arm64 = { asset_pattern = "VSCodium-win32-arm64-*.zip", bin_path = "bin" }
+windows-x64 = { asset_pattern = "VSCodium-win32-x64-*.zip", bin_path = "bin" }
+
 # clangd is llvm-minimal under a name of its own, which keeps it apart from the
 # build archive that projects install as github:omergoktas/llvm-minimal, with
 # an install folder of its own.
@@ -142,6 +190,7 @@ clangd = "github:omergoktas/llvm-minimal"
 "dnf:bc" = "latest"
 "dnf:bind-utils" = "latest"
 "dnf:binutils" = "latest"
+"dnf:bsdtar" = "latest"
 "dnf:bzip2" = "latest"
 "dnf:cpio" = "latest"
 "dnf:curl" = "latest"
@@ -166,6 +215,11 @@ RUFF_CACHE_DIR = '''{{ xdg_cache_home | replace(from='\\', to='/') }}/ruff'''
 # project's and these tasks' alike.
 FNOX_CONFIG_DIR = '''{{ xdg_config_home | replace(from='\\', to='/') }}/mise/fnox'''
 FNOX_AGE_KEY_FILE = '''{{ xdg_config_home | replace(from='\\', to='/') }}/mise/fnox/keys/age-og.txt'''
+# git reads Ömer's own settings from this folder's git/config in place of
+# ~/.gitconfig, so every machine with this folder has them.
+GIT_CONFIG_GLOBAL = '''{{ xdg_config_home | replace(from='\\', to='/') }}/mise/git/config'''
+# The editor that git, gh and every other program open.
+EDITOR = "micro"
 # Colors in every program's output, also in the pipes Ninja runs build steps
 # through, and in CMake's own diagnostics. gh then colors even the JSON it
 # writes into a pipe, and NO_COLOR does not stop it: a command whose output a
