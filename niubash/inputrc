@@ -1,0 +1,5 @@
+# Copyright © 2026 Ömer Göktaş. Licensed under the MIT License.
+
+# Over SSH, Turkish Q's AltGr i and ] arrive as Ctrl+Alt; type them again.
+"\e\C-i": "i"
+"\e\C-]": "]"

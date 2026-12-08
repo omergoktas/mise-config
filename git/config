@@ -1,0 +1,22 @@
+# Copyright © 2026 Ömer Göktaş. Licensed under the MIT License.
+
+[user]
+	name = Ömer Göktaş
+	email = omergoktas@users.noreply.github.com
+[core]
+	excludesFile =
+[init]
+	defaultBranch = master
+[merge]
+	tool = codium
+[mergetool "codium"]
+	cmd = codium --wait --merge \"$REMOTE\" \"$LOCAL\" \"$BASE\" \"$MERGED\"
+[diff]
+	tool = codium
+[difftool "codium"]
+	cmd = codium --wait --diff \"$LOCAL\" \"$REMOTE\"
+[filter "lfs"]
+	clean = git-lfs clean -- %f
+	smudge = git-lfs smudge -- %f
+	process = git-lfs filter-process
+	required = true

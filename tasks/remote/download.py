@@ -6,15 +6,6 @@
 #USAGE arg "<paths>..." help="the files or folders on the host, relative to its home folder"
 # Copyright © 2026 Ömer Göktaş. Licensed under the MIT License.
 
-"""Downloads files and folders from a host of remotes.conf into a folder here.
-
-The host's python3 packs them into one tar stream on its standard output, and
-this script unpacks the stream as it arrives through tssh, so no tar program
-is needed on either side. Each lands in the folder under its own name, such as
-`logs` for `audit/logs`. trzsz's own `tsz` sends folders too, but tssh catches
-its transfer only in a terminal, so a script or an agent would wait forever.
-"""
-
 import os
 import shlex
 import shutil
@@ -23,8 +14,7 @@ import sys
 import tarfile
 from pathlib import Path
 
-# Packs every path given into a tar stream on standard output, each under its
-# own last name.
+# Workaround: tssh lets tsz download only in a terminal, so the host's python3 sends a tar stream.
 PACK = """import os, sys, tarfile
 with tarfile.open(fileobj=sys.stdout.buffer, mode="w|") as archive:
     for path in sys.argv[1:]:

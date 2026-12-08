@@ -1,21 +1,17 @@
 # Copyright © 2026 Ömer Göktaş. Licensed under the MIT License.
 
-# Ömer's own mise file, loaded in every folder: every development tool and
-# task he uses in any project. Their secrets lie encrypted in fnox's own
-# global file, fnox/config.toml beside this file, and each task that needs one
-# runs its program through `fnox exec --only <NAME>`. A project's own mise files
-# hold only what its build needs. README.md says what each part is for.
-
-min_version = "2026.12.2"
+min_version = "2026.12.3"
 
 [settings]
 experimental = true
 task.quiet = true
 activate_aggressive = true
 pin = true
-use_versions_host_track = false
 lockfile_platforms = ["linux-x64", "linux-arm64", "macos-x64", "macos-arm64", "windows-x64", "windows-arm64"]
 paranoid = ["config"]
+prune.forget_unused_after = "0s"
+cache_prune_age = "12h"
+github.credential_command = "fnox get GITHUB_TOKEN"
 shims_dir = "~/.local/share/mise/bin"
 shims.untrusted_config = "skip"
 trusted_config_paths = ["~/Projeler/Yastik"]
@@ -23,15 +19,11 @@ trusted_config_paths = ["~/Projeler/Yastik"]
 [tool_config]
 locked = true
 
-# The user's own plugin for the Android SDK, pinned by its commit's archive,
-# which needs no git. A project that pins the same plugin shares the one SDK
-# folder with this file, so keep both pins on the same commit.
 [plugins]
-android-sdk = "https://github.com/omergoktas/mise-android-sdk/archive/6d4b2f891346c2329af2c9242abfbee8a5e5c97b.zip"
+android-sdk = "https://github.com/omergoktas/mise-android-sdk/archive/9d9f6863ceda66caaf23011bf3e0cb45ce2a3187.zip"
 
 [tools]
 python = "3.12.16"
-uv = "0.13.7"
 "pipx:clang-format" = "23.1.5"
 "pipx:gersemi" = "0.29.2"
 ruff = "0.17.4"
@@ -44,18 +36,32 @@ tssh = "0.1.27"
 trzsz-go = "1.2.0"
 fnox = "1.51.0"
 "conda:include-what-you-use" = { version = "0.27", os = ["macos", "linux", "windows/x64"] }
-# conda-forge's builds. None has a Windows ARM64 build mise can install,
-# conda-forge has no aria2 or tree for Windows, and Windows has its own tree.
 "conda:aria2" = { version = "1.37.0", os = ["macos", "linux"] }
 "conda:benchmark" = { version = "1.10.0", os = ["macos", "linux", "windows/x64"] }
 "conda:tree" = { version = "2.3.2", os = ["macos", "linux"] }
 
-# The Android SDK with what testing an Android app needs: platform-tools with
-# adb, and the emulator with one system image for this machine's CPU. Google
-# ships the emulator for macOS and for x86-64 Linux and Windows alone, and
-# nothing that runs on ARM64 Linux, so Windows ARM64 gets platform-tools alone
-# and ARM64 Linux the command-line tools alone. Lazy, so only the bootstrap
-# task and a call of one of its programs install it.
+[tools.uv]
+version = "0.13.7"
+
+[tools.uv.platforms]
+macos-arm64 = { asset_pattern = "uv-aarch64-apple-darwin.tar.gz" }
+macos-x64 = { asset_pattern = "uv-x86_64-apple-darwin.tar.gz" }
+linux-arm64 = { asset_pattern = "uv-aarch64-unknown-linux-gnu.tar.gz" }
+linux-x64 = { asset_pattern = "uv-x86_64-unknown-linux-gnu.tar.gz" }
+windows-arm64 = { asset_pattern = "uv-aarch64-pc-windows-msvc.zip" }
+windows-x64 = { asset_pattern = "uv-x86_64-pc-windows-msvc.zip" }
+
+[tools.micro]
+version = "2.0.15"
+
+[tools.micro.platforms]
+macos-arm64 = { asset_pattern = "micro-*-macos-arm64.tar.gz" }
+macos-x64 = { asset_pattern = "micro-*-osx.tar.gz" }
+linux-arm64 = { asset_pattern = "micro-*-linux-arm64.tar.gz" }
+linux-x64 = { asset_pattern = "micro-*-linux64-static.tar.gz" }
+windows-arm64 = { asset_pattern = "micro-*-win-arm64.zip" }
+windows-x64 = { asset_pattern = "micro-*-win64.zip" }
+
 [tools.android-sdk]
 version = "23.0"
 lazy = true
@@ -68,7 +74,6 @@ platform-tools emulator system-images;android-37.0;google_apis;{{ arch(x64="x86_
 {%- endif -%}
 '''
 
-# aria2's own Windows build, which conda-forge lacks.
 [tools."github:aria2/aria2"]
 version = "1.37.0"
 version_prefix = "release-"
@@ -88,16 +93,12 @@ linux-x64 = { asset_pattern = "dugite-native-v*-ubuntu-x64.tar.gz", bin_path = "
 windows-arm64 = { asset_pattern = "dugite-native-v*-windows-arm64.tar.gz", bin_path = "cmd" }
 windows-x64 = { asset_pattern = "dugite-native-v*-windows-x64.tar.gz", bin_path = "cmd" }
 
-# Windows' bash: niubash, a native shell, and BusyBox for the commands it
-# lacks, hard-linked by name into BusyBox's links folder, the one folder mise
-# puts on PATH. BusyBox's unzip is left out: it writes outside its target.
-# Claude Code finds niubash through its bash shim (shims_dir above).
 [tools."github:unixwin/niubash"]
 version = "1.5.1"
 os = ["windows"]
 strip_components = 1
 bin_path = "winuxcmd/bin"
-postinstall = '(if not exist "%USERPROFILE%\.niubash" mkdir "%USERPROFILE%\.niubash") & type nul >> "%USERPROFILE%\.niubash\.setup-done" & (echo HISTFILE=${USERPROFILE}/.bash_history& echo NIU_UPDATE_CHECK=0& echo NIU_RC_POLICY=bashrc-fallback) > "%MISE_TOOL_INSTALL_PATH%\.env"'
+postinstall = "powershell ni -f ~/.niubash/.setup-done >nul"
 
 [tools."github:unixwin/niubash".platforms]
 windows-arm64 = { asset_pattern = "niubash-v*-win-arm64.7z" }
@@ -113,10 +114,6 @@ postinstall = 'for %f in ("%MISE_TOOL_INSTALL_PATH%\links\busybox-w64*.exe") do 
 windows-arm64 = { url = "https://frippery.org/files/busybox/busybox-w64a-{{ version }}.exe" }
 windows-x64 = { url = "https://frippery.org/files/busybox/busybox-w64-{{ version }}.exe" }
 
-# clangd, the C++ language server that editors run, from llvm-minimal's clangd
-# archives, which no build needs and CI never downloads. LLVM builds none for
-# macOS on AMD64, so macOS keeps Xcode's, which /usr/bin/clangd starts for the
-# Xcode that DEVELOPER_DIR names.
 [tools.clangd]
 version = "23.1.5"
 os = ["linux", "windows"]
@@ -129,19 +126,52 @@ linux-x64 = { asset_pattern = "llvm-minimal-clangd-*-linux-amd64.tar.xz" }
 windows-arm64 = { asset_pattern = "llvm-minimal-clangd-*-windows-arm64.tar.xz" }
 windows-x64 = { asset_pattern = "llvm-minimal-clangd-*-windows-amd64.tar.xz" }
 
-# clangd is llvm-minimal under a name of its own, which keeps it apart from the
-# build archive that projects install as github:omergoktas/llvm-minimal, with
-# an install folder of its own.
+[tools."http:qtcreator"]
+version = "21.0.0"
+# Workaround: mise's own 7z unpacking drops symbolic links and executable bits.
+format = "raw"
+bin = "qtcreator.7z"
+bin_path = "launcher"
+postinstall = '''
+{%- if os() == "macos" -%}
+cd "$MISE_TOOL_INSTALL_PATH" && mv launcher/qtcreator.7z . && /usr/bin/tar -xf qtcreator.7z && rm qtcreator.7z && printf '%s\n' '#!/bin/sh' 'exec "$(dirname "$0")/../Qt Creator.app/Contents/MacOS/Qt Creator" "$@"' > launcher/qtcreator && chmod +x launcher/qtcreator
+{%- elif os() == "linux" -%}
+cd "$MISE_TOOL_INSTALL_PATH" && mv launcher/qtcreator.7z . && bsdtar -xf qtcreator.7z && rm qtcreator.7z && printf '%s\n' '#!/bin/sh' 'exec "$(dirname "$0")/../bin/qtcreator" "$@"' > launcher/qtcreator && chmod +x launcher/qtcreator
+{%- elif os() == "windows" -%}
+cd /d "%MISE_TOOL_INSTALL_PATH%" && move launcher\qtcreator.7z . >nul && %SystemRoot%\System32\tar.exe -xf qtcreator.7z && del qtcreator.7z && (echo @"%~dp0..\bin\qtcreator.exe" %*)> launcher\qtcreator.cmd && for /f "tokens=1,2 delims=." %v in ("%MISE_TOOL_VERSION%") do @for %a in ("qtcreatorcdbext {{ arch(x64="0b38ca5fbebce9883f43a94d362a969df7b6b33c70ad3a6d358e15557c67c123", arm64="7d88e2abe0108bd0b21a4c68fdea78613c68ba9a1ece12f3a25f68a4b1e4b8c8") }}" "wininterrupt {{ arch(x64="c3c67151a3debfee5e572df6e7428696dca741e2460094a960e5df050656c36c", arm64="3edc8b7e78deb7ed10f35b3642699c010da737ebe4efaec3486b79a8a196df8e") }}") do @for /f "tokens=1,2" %b in (%a) do @((%SystemRoot%\System32\curl.exe -fsSLo %b.7z https://download.qt.io/official_releases/qtcreator/%v.%w/%MISE_TOOL_VERSION%/installer_source/windows_{{ arch() }}/%b.7z && %SystemRoot%\System32\certutil.exe -hashfile %b.7z SHA256 | %SystemRoot%\System32\findstr.exe /x /c:%c >nul && %SystemRoot%\System32\tar.exe -xf %b.7z && del %b.7z) || (del %b.7z 2>nul & echo %b.7z failed its download, checksum or unpacking 1>&2 & exit 1))
+{%- endif -%}
+'''
+
+[tools."http:qtcreator".platforms]
+macos-arm64 = { url = '''https://download.qt.io/official_releases/qtcreator/{{ version | split(pat=".") | slice(end=2) | join(sep=".") }}/{{ version }}/installer_source/mac_x64/qtcreator-signed.7z''' }
+macos-x64 = { url = '''https://download.qt.io/official_releases/qtcreator/{{ version | split(pat=".") | slice(end=2) | join(sep=".") }}/{{ version }}/installer_source/mac_x64/qtcreator-signed.7z''' }
+linux-arm64 = { url = '''https://download.qt.io/official_releases/qtcreator/{{ version | split(pat=".") | slice(end=2) | join(sep=".") }}/{{ version }}/installer_source/linux_arm64/qtcreator.7z''' }
+linux-x64 = { url = '''https://download.qt.io/official_releases/qtcreator/{{ version | split(pat=".") | slice(end=2) | join(sep=".") }}/{{ version }}/installer_source/linux_x64/qtcreator.7z''' }
+windows-arm64 = { url = '''https://download.qt.io/official_releases/qtcreator/{{ version | split(pat=".") | slice(end=2) | join(sep=".") }}/{{ version }}/installer_source/windows_arm64/qtcreator.7z''' }
+windows-x64 = { url = '''https://download.qt.io/official_releases/qtcreator/{{ version | split(pat=".") | slice(end=2) | join(sep=".") }}/{{ version }}/installer_source/windows_x64/qtcreator.7z''' }
+
+[tools."github:VSCodium/vscodium"]
+version = "1.143.17232"
+
+[tools."github:VSCodium/vscodium".platforms]
+macos-arm64 = { asset_pattern = "VSCodium-darwin-arm64-*.zip", bin_path = "VSCodium.app/Contents/Resources/app/bin" }
+macos-x64 = { asset_pattern = "VSCodium-darwin-x64-*.zip", bin_path = "VSCodium.app/Contents/Resources/app/bin" }
+linux-arm64 = { asset_pattern = "VSCodium-linux-arm64-*.tar.gz", bin_path = "bin" }
+linux-x64 = { asset_pattern = "VSCodium-linux-x64-*.tar.gz", bin_path = "bin" }
+windows-arm64 = { asset_pattern = "VSCodium-win32-arm64-*.zip", bin_path = "bin" }
+windows-x64 = { asset_pattern = "VSCodium-win32-x64-*.zip", bin_path = "bin" }
+
 [tool_alias]
 clangd = "github:omergoktas/llvm-minimal"
+# Workaround: aqua's recipes hand Windows ARM64 the x64 build of these two.
+micro = "github:micro-editor/micro"
+uv = "github:astral-sh/uv"
 
-# The basic commands that Windows, with niubash and BusyBox, and macOS both
-# have, and that a bare Rocky Linux 10 lacks. mise bootstrap installs them
-# with dnf, and skips them on a machine without dnf.
 [bootstrap.packages]
 "dnf:bc" = "latest"
 "dnf:bind-utils" = "latest"
 "dnf:binutils" = "latest"
+"dnf:bsdtar" = "latest"
 "dnf:bzip2" = "latest"
 "dnf:cpio" = "latest"
 "dnf:curl" = "latest"
@@ -158,28 +188,24 @@ clangd = "github:omergoktas/llvm-minimal"
 "dnf:xxd" = "latest"
 
 [env]
-_.file = { path = '''{% if os() == "windows" and tools["github:unixwin/niubash"] is defined %}{{ tools["github:unixwin/niubash"].path | replace(from='\\', to='/') }}/.env{% endif %}''', tools = true, expand = true }
-RUFF_CACHE_DIR = '''{{ xdg_cache_home | replace(from='\\', to='/') }}/ruff'''
-# fnox's global file, with the secrets of these tasks, lives in this folder's
-# fnox/ subfolder, since fnox calls it config.toml, a name mise reads here as
-# its own; beside it the developer's age key, which opens fnox's secrets, the
-# project's and these tasks' alike.
-FNOX_CONFIG_DIR = '''{{ xdg_config_home | replace(from='\\', to='/') }}/mise/fnox'''
-FNOX_AGE_KEY_FILE = '''{{ xdg_config_home | replace(from='\\', to='/') }}/mise/fnox/keys/age-og.txt'''
-# Colors in every program's output, also in the pipes Ninja runs build steps
-# through, and in CMake's own diagnostics. gh then colors even the JSON it
-# writes into a pipe, and NO_COLOR does not stop it: a command whose output a
-# program reads sets CLICOLOR_FORCE=0.
+# Workaround: a dotenv file keeps niubash's variables on Windows alone.
+_.file = { path = '''{% if os() == "windows" %}{{ xdg_config_home }}/mise/niubash/env{% endif %}''', expand = true }
+INPUTRC = '''{% if os() == "windows" %}{{ xdg_config_home }}/mise/niubash/inputrc{% endif %}'''
+RUFF_CACHE_DIR = '''{{ xdg_cache_home }}/ruff'''
+FNOX_CONFIG_DIR = '''{{ xdg_config_home }}/mise/fnox'''
+FNOX_AGE_KEY_FILE = '''{{ xdg_config_home }}/mise/fnox/keys/age-og.txt'''
+GIT_CONFIG_GLOBAL = '''{{ xdg_config_home }}/mise/git/config'''
+EDITOR = "micro"
 CLICOLOR_FORCE = "1"
 CMAKE_COLOR_DIAGNOSTICS = "TRUE"
-# AtQt builds its own build tools, such as imageutil, as hardened Debug builds.
 ATQT_TOOLS_DEBUG_HARDENING_ENABLED = "TRUE"
 
+# Workaround: dugite's git looks in fixed places and fails on HTTPS without these three.
 [env.GIT_EXEC_PATH]
 tools = true
 value = '''
 {%- if tools["github:desktop/dugite-native"] is defined -%}
-  {{ tools["github:desktop/dugite-native"].path | replace(from='\\', to='/') }}/
+  {{ tools["github:desktop/dugite-native"].path }}/
   {%- if os() == "windows" -%}{{ arch(arm64="clangarm64", x64="mingw64") }}/{%- endif -%}
   libexec/git-core
 {%- endif -%}
@@ -189,7 +215,7 @@ value = '''
 tools = true
 value = '''
 {%- if tools["github:desktop/dugite-native"] is defined -%}
-  {{ tools["github:desktop/dugite-native"].path | replace(from='\\', to='/') }}/
+  {{ tools["github:desktop/dugite-native"].path }}/
   {%- if os() == "windows" -%}{{ arch(arm64="clangarm64", x64="mingw64") }}/{%- endif -%}
   share/git-core/templates
 {%- endif -%}
@@ -199,23 +225,22 @@ value = '''
 tools = true
 value = '''
 {%- if tools["github:desktop/dugite-native"] is defined -%}
-  {{ tools["github:desktop/dugite-native"].path | replace(from='\\', to='/') }}/etc/gitconfig
+  {{ tools["github:desktop/dugite-native"].path }}/etc/gitconfig
 {%- endif -%}
 '''
 
-# The gh and git tasks extend this template. git, which gh also runs, takes
-# GitHub's login from GITHUB_TOKEN through these two settings: no helper of the
-# system's or the user's files, so no keychain keeps the token, and a helper for
-# github.com that answers with GITHUB_TOKEN, which mise hands on as written for
-# $$, since fnox sets it only when the task runs. gh reads GITHUB_TOKEN itself.
+[hooks]
+postinstall = "mise run --skip-tools apps"
+postuninstall = "mise run --skip-tools apps"
+
 [task_templates.github.env]
 GIT_CONFIG_COUNT = "2"
 GIT_CONFIG_KEY_0 = "credential.helper"
 GIT_CONFIG_VALUE_0 = ""
 GIT_CONFIG_KEY_1 = "credential.https://github.com.helper"
+# $$ is mise's escape for $.
 GIT_CONFIG_VALUE_1 = '!f() { test "$1" = get && echo username=x-access-token && echo "password=$$GITHUB_TOKEN"; }; f'
 
-# mise bootstrap runs this task last, after the global tools are installed.
 [tasks.bootstrap]
 description = "Install the Android SDK with its emulator's parts, as `mise bootstrap` does last"
 run = "mise install android-sdk"
@@ -236,8 +261,6 @@ raw = true
 raw_args = true
 run = "fnox exec --only GITHUB_TOKEN -- git"
 
-# The remote tasks start tssh on remotes.conf, whose PasswordCommand lines ask
-# fnox for each host's password, so every task works with every host there.
 [tasks.remote]
 description = "Open tssh's menu of the hosts in remotes.conf, a shell on the host named, such as `mise run remote kokpit`, or run a quoted command there, such as `mise run remote kokpit 'uname -a'`"
 dir = "{{cwd}}"
