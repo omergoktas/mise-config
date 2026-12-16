@@ -7,6 +7,10 @@
 	excludesFile =
 [init]
 	defaultBranch = master
+[credential]
+	helper =
+[credential "https://github.com"]
+	helper = "!f() { test \"$1\" = get && test -n \"$GITHUB_TOKEN\" && echo username=x-access-token && echo \"password=$GITHUB_TOKEN\"; }; f"
 [merge]
 	tool = codium
 [mergetool "codium"]

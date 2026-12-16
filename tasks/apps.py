@@ -34,7 +34,7 @@ class App:
 APPS = [
     App(
         name="VSCodium",
-        tool="github:VSCodium/vscodium",
+        tool="vscodium",
         macos="VSCodium.app",
         windows="VSCodium.exe",
         linux=Linux(
@@ -47,7 +47,7 @@ APPS = [
     ),
     App(
         name="Qt Creator",
-        tool="http:qtcreator",
+        tool="qt-creator",
         macos="Qt Creator.app",
         windows="bin/qtcreator.exe",
         linux=Linux(
@@ -123,18 +123,18 @@ def macos_is_ours(entry: Path) -> bool:
     )
 
 
-def macos_show(app: App, folder: Path) -> None:
+def macos_show(app: App, folder: Path) -> bool:
     entry = macos_entry(app)
     target = folder / app.macos / "Contents"
     if not target.is_dir():
         note(f"{app.name}: {target} is missing, so it gets no entry")
-        return
+        return False
     if entry.exists() or entry.is_symlink():
         if not macos_is_ours(entry):
             note(f"{app.name}: {entry} is not mise's, so it stays as it is")
-            return
+            return False
         if os.readlink(entry / "Contents") == str(target):
-            return
+            return False
         (entry / "Contents").unlink()
     else:
         entry.mkdir(parents=True)
@@ -142,15 +142,18 @@ def macos_show(app: App, folder: Path) -> None:
     (entry / "Contents").symlink_to(target)
     subprocess.run([LSREGISTER, "-f", str(entry)], check=False)
     note(f"{app.name}: {entry}")
+    return True
 
 
-def macos_remove(app: App) -> None:
+def macos_remove(app: App) -> bool:
     entry = macos_entry(app)
     if (entry.exists() or entry.is_symlink()) and macos_is_ours(entry):
         subprocess.run([LSREGISTER, "-u", str(entry)], check=False)
         (entry / "Contents").unlink()
         entry.rmdir()
         note(f"{app.name}: removed {entry}")
+        return True
+    return False
 
 
 def windows_entry(app: App) -> Path:
@@ -184,39 +187,51 @@ def windows_target(entry: Path) -> str:
     )
 
 
-def windows_show(app: App, folder: Path) -> None:
+def windows_show(app: App, folder: Path) -> bool:
     entry = windows_entry(app)
     target = folder / app.windows
     if not target.is_file():
         note(f"{app.name}: {target} is missing, so it gets no entry")
-        return
-    if entry.exists():
-        current = windows_target(entry)
-        if not is_mise_path(current):
-            note(f"{app.name}: {entry} is not mise's, so it stays as it is")
-            return
-        if current == str(target):
-            return
+        return False
     entry.parent.mkdir(parents=True, exist_ok=True)
-    powershell(
-        "$s = (New-Object -ComObject WScript.Shell).CreateShortcut($env:LNK); "
+    outcome = powershell(
+        "$w = New-Object -ComObject WScript.Shell; "
+        "if (Test-Path -LiteralPath $env:LNK) { "
+        "$cur = $w.CreateShortcut($env:LNK).TargetPath; "
+        "if (-not $cur) { Write-Output 'foreign'; exit 0 }; "
+        "if ($cur -eq $env:TARGET) { Write-Output 'same'; exit 0 }; "
+        "$curPath = [IO.Path]::GetFullPath($cur); "
+        "$dataPath = [IO.Path]::GetFullPath($env:DATA_DIR).TrimEnd('\\') + '\\'; "
+        "if (-not $curPath.StartsWith($dataPath, [StringComparison]::OrdinalIgnoreCase)) { Write-Output 'foreign'; exit 0 } "
+        "}; "
+        "$s = $w.CreateShortcut($env:LNK); "
         "$s.TargetPath = $env:TARGET; $s.WorkingDirectory = $env:FOLDER; "
-        "$s.IconLocation = $env:TARGET + ',0'; $s.Description = $env:NOTE; $s.Save()",
+        "$s.IconLocation = $env:TARGET + ',0'; $s.Description = $env:NOTE; $s.Save(); "
+        "Write-Output 'written'",
         {
             "LNK": str(entry),
             "TARGET": str(target),
             "FOLDER": str(target.parent),
+            "DATA_DIR": str(data_dir().resolve()),
             "NOTE": f"{app.name}, installed by mise as {app.tool}",
         },
     )
+    if outcome == "foreign":
+        note(f"{app.name}: {entry} is not mise's, so it stays as it is")
+        return False
+    if outcome == "same":
+        return False
     note(f"{app.name}: {entry}")
+    return True
 
 
-def windows_remove(app: App) -> None:
+def windows_remove(app: App) -> bool:
     entry = windows_entry(app)
     if entry.exists() and is_mise_path(windows_target(entry)):
         entry.unlink()
         note(f"{app.name}: removed {entry}")
+        return True
+    return False
 
 
 def linux_entry(app: App) -> Path:
@@ -232,16 +247,16 @@ def linux_is_ours(entry: Path) -> bool:
     return any(line.startswith(f"{MARK}=") for line in lines)
 
 
-def linux_show(app: App, folder: Path) -> None:
+def linux_show(app: App, folder: Path) -> bool:
     entry = linux_entry(app)
     program = folder / app.linux.exec
     icon = folder / app.linux.icon
     if not program.is_file():
         note(f"{app.name}: {program} is missing, so it gets no entry")
-        return
+        return False
     if entry.exists() and not linux_is_ours(entry):
         note(f"{app.name}: {entry} is not mise's, so it stays as it is")
-        return
+        return False
     lines = [
         "[Desktop Entry]",
         "Type=Application",
@@ -256,17 +271,20 @@ def linux_show(app: App, folder: Path) -> None:
     lines.append(f"{MARK}={app.tool}")
     text = "\n".join(lines) + "\n"
     if entry.exists() and entry.read_text(encoding="utf-8") == text:
-        return
+        return False
     entry.parent.mkdir(parents=True, exist_ok=True)
     entry.write_text(text, encoding="utf-8", newline="\n")
     note(f"{app.name}: {entry}")
+    return True
 
 
-def linux_remove(app: App) -> None:
+def linux_remove(app: App) -> bool:
     entry = linux_entry(app)
     if entry.exists() and linux_is_ours(entry):
         entry.unlink()
         note(f"{app.name}: removed {entry}")
+        return True
+    return False
 
 
 def refresh_linux_menus() -> None:
@@ -283,19 +301,20 @@ def main() -> int:
         show, remove = windows_show, windows_remove
     else:
         show, remove = linux_show, linux_remove
+    changed = False
     failed = False
     tools = installed_tools()
     for app in APPS:
         try:
             folder = tools.get(app.tool)
             if folder:
-                show(app, folder)
+                changed |= show(app, folder)
             else:
-                remove(app)
+                changed |= remove(app)
         except (OSError, RuntimeError) as error:
             note(f"{app.name}: {error}")
             failed = True
-    if sys.platform not in ("darwin", "win32"):
+    if changed and sys.platform not in ("darwin", "win32"):
         refresh_linux_menus()
     return 1 if failed else 0
 

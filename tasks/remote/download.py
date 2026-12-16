@@ -31,7 +31,7 @@ def main():
     tssh = shutil.which("tssh")
     if not tssh:
         sys.exit("tssh is not on PATH; run this as `mise run remote:download`.")
-    config = Path(os.environ.get("XDG_CONFIG_HOME") or Path.home() / ".config") / "mise" / "remotes.conf"
+    config = Path(__file__).resolve().parents[2] / "remotes.conf"
     folder.mkdir(parents=True, exist_ok=True)
     command = " ".join(shlex.quote(part) for part in ("python3", "-c", PACK, *paths))
     names = []

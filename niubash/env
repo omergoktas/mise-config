@@ -1,5 +1,6 @@
 # Copyright © 2026 Ömer Göktaş. Licensed under the MIT License.
 
 HISTFILE=${USERPROFILE}/.bash_history
+INPUTRC=${XDG_CONFIG_HOME:-${USERPROFILE}/.config}/mise/niubash/inputrc
 NIU_UPDATE_CHECK=0
 NIU_RC_POLICY=bashrc-fallback

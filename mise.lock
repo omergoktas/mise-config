@@ -291,33 +291,22 @@ url = "https://conda.anaconda.org/conda-forge/win-64/vcomp14-14.52.37029-h54d7a3
 checksum = "sha256:8307d1893da5f6b56bac3c8068e775c08875f3569a97ab9219d33eb3c4015d36"
 
 [[tools.android-sdk]]
-version = "23.0"
+version = "pool"
 backend = "vfox:android-sdk"
-specifiers = ["23.0"]
+specifiers = ["pool"]
 
-[tools.android-sdk."platforms.linux-arm64"]
-checksum = "sha256:0877a1d048fe4a24efe2eff536ca4223f7adeb58648bb81909d33c446918cfa8"
-url = "https://dl.google.com/android/repository/commandlinetools-linux-16111833_latest.zip"
+[[tools.busybox]]
+version = "FRP-6354-g5f09fb446"
+backend = "http:busybox-w32"
+specifiers = ["FRP-6354-g5f09fb446"]
 
-[tools.android-sdk."platforms.linux-x64"]
-checksum = "sha256:0877a1d048fe4a24efe2eff536ca4223f7adeb58648bb81909d33c446918cfa8"
-url = "https://dl.google.com/android/repository/commandlinetools-linux-16111833_latest.zip"
+[tools.busybox."platforms.windows-arm64"]
+checksum = "sha256:ef426a4967f0a4657343242e85c290a8fb3272c6145c230439c587a0a97f9969"
+url = "https://frippery.org/files/busybox/busybox-w64a-FRP-6354-g5f09fb446.exe"
 
-[tools.android-sdk."platforms.macos-arm64"]
-checksum = "sha256:58da8f215781cc0208743e88b65ae259780c55e7eb40e50373d377cf369232d6"
-url = "https://dl.google.com/android/repository/commandlinetools-mac_arm64-16111833_latest.zip"
-
-[tools.android-sdk."platforms.macos-x64"]
-checksum = "sha256:7e601c04e7173754b3d051a87bb4c3a8243c65a9d7bfa9356ed6499fb8953fa3"
-url = "https://dl.google.com/android/repository/commandlinetools-mac_x86_64-16111833_latest.zip"
-
-[tools.android-sdk."platforms.windows-arm64"]
-checksum = "sha256:e5885e2e59038c0778a85fc19f01de7ce7c567c105553f7617b936b1e0e87b2b"
-url = "https://dl.google.com/android/repository/commandlinetools-win-16111833_latest.zip"
-
-[tools.android-sdk."platforms.windows-x64"]
-checksum = "sha256:e5885e2e59038c0778a85fc19f01de7ce7c567c105553f7617b936b1e0e87b2b"
-url = "https://dl.google.com/android/repository/commandlinetools-win-16111833_latest.zip"
+[tools.busybox."platforms.windows-x64"]
+checksum = "sha256:95343c871869cc0ab57ecec26b2f9af0370eb9c954f7e5ddd017163e4e0d09a0"
+url = "https://frippery.org/files/busybox/busybox-w64-FRP-6354-g5f09fb446.exe"
 
 [[tools.clangd]]
 version = "23.1.5"
@@ -325,7 +314,7 @@ backend = "github:omergoktas/llvm-minimal"
 specifiers = ["23.1.5"]
 
 [tools.clangd.options]
-asset_pattern = "llvm-minimal-clangd-*-linux-arm64.tar.xz"
+matching = "clangd"
 
 [tools.clangd."platforms.linux-arm64"]
 checksum = "sha256:1fce68e95b2b959ac8b033184c4bdb0333af69235759932ac9fa8e345c7ad05e"
@@ -333,41 +322,17 @@ url = "https://github.com/omergoktas/llvm-minimal/releases/download/v23.1.5/llvm
 url_api = "https://api.github.com/repos/omergoktas/llvm-minimal/releases/assets/829921303"
 provenance = "github-attestations"
 
-[[tools.clangd]]
-version = "23.1.5"
-backend = "github:omergoktas/llvm-minimal"
-specifiers = ["23.1.5"]
-
-[tools.clangd.options]
-asset_pattern = "llvm-minimal-clangd-*-linux-amd64.tar.xz"
-
 [tools.clangd."platforms.linux-x64"]
 checksum = "sha256:0d7c540d7da8243e75cc471e997e5bf2593038fde70bac51330c9388323683f6"
 url = "https://github.com/omergoktas/llvm-minimal/releases/download/v23.1.5/llvm-minimal-clangd-23.1.5-linux-amd64.tar.xz"
 url_api = "https://api.github.com/repos/omergoktas/llvm-minimal/releases/assets/829921294"
 provenance = "github-attestations"
 
-[[tools.clangd]]
-version = "23.1.5"
-backend = "github:omergoktas/llvm-minimal"
-specifiers = ["23.1.5"]
-
-[tools.clangd.options]
-asset_pattern = "llvm-minimal-clangd-*-windows-arm64.tar.xz"
-
 [tools.clangd."platforms.windows-arm64"]
 checksum = "sha256:bafe09a77520523be5e9930c97d84b428e960c17415ae0bb630d542f1c22cfc9"
 url = "https://github.com/omergoktas/llvm-minimal/releases/download/v23.1.5/llvm-minimal-clangd-23.1.5-windows-arm64.tar.xz"
 url_api = "https://api.github.com/repos/omergoktas/llvm-minimal/releases/assets/829921293"
 provenance = "github-attestations"
-
-[[tools.clangd]]
-version = "23.1.5"
-backend = "github:omergoktas/llvm-minimal"
-specifiers = ["23.1.5"]
-
-[tools.clangd.options]
-asset_pattern = "llvm-minimal-clangd-*-windows-amd64.tar.xz"
 
 [tools.clangd."platforms.windows-x64"]
 checksum = "sha256:218db30c5c7779a4fdcfa4b79e867c869cf6afa600cce30ceb5d24b300eb60c1"
@@ -712,83 +677,49 @@ url = "https://github.com/cli/cli/releases/download/v2.103.3/gh_2.103.3_windows_
 url_api = "https://api.github.com/repos/cli/cli/releases/assets/679195750"
 provenance = "github-attestations"
 
-[[tools."github:VSCodium/vscodium"]]
-version = "1.143.17232"
-backend = "github:VSCodium/vscodium"
-specifiers = ["1.143.17232"]
+[[tools.git]]
+version = "2.56.1"
+backend = "github:desktop/dugite-native"
+specifiers = ["2.56.1"]
 
-[tools."github:VSCodium/vscodium".options]
-asset_pattern = "VSCodium-linux-arm64-*.tar.gz"
+[tools.git.options]
+asset_pattern = 'dugite-native-v*-{{ os(macos="macOS", linux="ubuntu") }}-{{ arch() }}.tar.gz'
 
-[tools."github:VSCodium/vscodium"."platforms.linux-arm64"]
-checksum = "sha256:9f270ae242561812acd02be9cf5c13c848da359b356327adfe44b815a9532309"
-url = "https://github.com/VSCodium/vscodium/releases/download/1.143.17232/VSCodium-linux-arm64-1.143.17232.tar.gz"
-url_api = "https://api.github.com/repos/VSCodium/vscodium/releases/assets/684463216"
+[tools.git."platforms.linux-arm64"]
+checksum = "sha256:8626f036e1235f5b209d8331c368d85a9790988fb21a443e5f61662a178abcb6"
+checksum_source = "mise-versions"
+url = "https://github.com/desktop/dugite-native/releases/download/v2.56.1/dugite-native-v2.56.1-238326e-ubuntu-arm64.tar.gz"
+url_api = "https://api.github.com/repos/desktop/dugite-native/releases/assets/733212602"
 
-[[tools."github:VSCodium/vscodium"]]
-version = "1.143.17232"
-backend = "github:VSCodium/vscodium"
-specifiers = ["1.143.17232"]
+[tools.git."platforms.linux-x64"]
+checksum = "sha256:e5bc3e8e80b57a5bcd8da18d59b23f5b39533d19019ac1d50b0bd34f051d111d"
+checksum_source = "mise-versions"
+url = "https://github.com/desktop/dugite-native/releases/download/v2.56.1/dugite-native-v2.56.1-238326e-ubuntu-x64.tar.gz"
+url_api = "https://api.github.com/repos/desktop/dugite-native/releases/assets/733212637"
 
-[tools."github:VSCodium/vscodium".options]
-asset_pattern = "VSCodium-linux-x64-*.tar.gz"
+[tools.git."platforms.macos-arm64"]
+checksum = "sha256:a882ec6882416b57d212a22bac845ae27944f96cf73453a864f6a12c17863a79"
+checksum_source = "mise-versions"
+url = "https://github.com/desktop/dugite-native/releases/download/v2.56.1/dugite-native-v2.56.1-238326e-macOS-arm64.tar.gz"
+url_api = "https://api.github.com/repos/desktop/dugite-native/releases/assets/733212416"
 
-[tools."github:VSCodium/vscodium"."platforms.linux-x64"]
-checksum = "sha256:ca1895aa040bd91a09c709d79eac7862d8c1aa0237fdc25b503deeb8bcd87efd"
-url = "https://github.com/VSCodium/vscodium/releases/download/1.143.17232/VSCodium-linux-x64-1.143.17232.tar.gz"
-url_api = "https://api.github.com/repos/VSCodium/vscodium/releases/assets/684484790"
+[tools.git."platforms.macos-x64"]
+checksum = "sha256:3fdb0c2f102fe0273d64b5d5fb77315c19f2b4648a154593723cb9ed98f2bc7d"
+checksum_source = "mise-versions"
+url = "https://github.com/desktop/dugite-native/releases/download/v2.56.1/dugite-native-v2.56.1-238326e-macOS-x64.tar.gz"
+url_api = "https://api.github.com/repos/desktop/dugite-native/releases/assets/733212460"
 
-[[tools."github:VSCodium/vscodium"]]
-version = "1.143.17232"
-backend = "github:VSCodium/vscodium"
-specifiers = ["1.143.17232"]
+[tools.git."platforms.windows-arm64"]
+checksum = "sha256:c30eef9fc273f4f56f795b4be713726f8a2fd35832633f4e4b9f51a6f0cf8198"
+checksum_source = "mise-versions"
+url = "https://github.com/desktop/dugite-native/releases/download/v2.56.1/dugite-native-v2.56.1-238326e-windows-arm64.tar.gz"
+url_api = "https://api.github.com/repos/desktop/dugite-native/releases/assets/733212797"
 
-[tools."github:VSCodium/vscodium".options]
-asset_pattern = "VSCodium-darwin-arm64-*.zip"
-
-[tools."github:VSCodium/vscodium"."platforms.macos-arm64"]
-checksum = "sha256:ade8f5e0ebf47e5ea9e2478844f150c68e43def192b6f8be05d0329d25ec0917"
-url = "https://github.com/VSCodium/vscodium/releases/download/1.143.17232/VSCodium-darwin-arm64-1.143.17232.zip"
-url_api = "https://api.github.com/repos/VSCodium/vscodium/releases/assets/684489107"
-
-[[tools."github:VSCodium/vscodium"]]
-version = "1.143.17232"
-backend = "github:VSCodium/vscodium"
-specifiers = ["1.143.17232"]
-
-[tools."github:VSCodium/vscodium".options]
-asset_pattern = "VSCodium-darwin-x64-*.zip"
-
-[tools."github:VSCodium/vscodium"."platforms.macos-x64"]
-checksum = "sha256:6f11e188a16decf417623a94593370ee87fc40445d09c0ff49e30af57a5087f5"
-url = "https://github.com/VSCodium/vscodium/releases/download/1.143.17232/VSCodium-darwin-x64-1.143.17232.zip"
-url_api = "https://api.github.com/repos/VSCodium/vscodium/releases/assets/684575194"
-
-[[tools."github:VSCodium/vscodium"]]
-version = "1.143.17232"
-backend = "github:VSCodium/vscodium"
-specifiers = ["1.143.17232"]
-
-[tools."github:VSCodium/vscodium".options]
-asset_pattern = "VSCodium-win32-arm64-*.zip"
-
-[tools."github:VSCodium/vscodium"."platforms.windows-arm64"]
-checksum = "sha256:fa90eb32767212403885e01aa1b8b872ed786fa000e6ef96570f95ffbc8bb3eb"
-url = "https://github.com/VSCodium/vscodium/releases/download/1.143.17232/VSCodium-win32-arm64-1.143.17232.zip"
-url_api = "https://api.github.com/repos/VSCodium/vscodium/releases/assets/684593455"
-
-[[tools."github:VSCodium/vscodium"]]
-version = "1.143.17232"
-backend = "github:VSCodium/vscodium"
-specifiers = ["1.143.17232"]
-
-[tools."github:VSCodium/vscodium".options]
-asset_pattern = "VSCodium-win32-x64-*.zip"
-
-[tools."github:VSCodium/vscodium"."platforms.windows-x64"]
-checksum = "sha256:a1090868af8ac0ac04c22d79fdd02246fa115a78daf38a741d8db06df1753c1d"
-url = "https://github.com/VSCodium/vscodium/releases/download/1.143.17232/VSCodium-win32-x64-1.143.17232.zip"
-url_api = "https://api.github.com/repos/VSCodium/vscodium/releases/assets/684578339"
+[tools.git."platforms.windows-x64"]
+checksum = "sha256:e9fa2c78952aa2c2154c26dbd4999f93269896e9fc902fa9fe840412d4ffdb04"
+checksum_source = "mise-versions"
+url = "https://github.com/desktop/dugite-native/releases/download/v2.56.1/dugite-native-v2.56.1-238326e-windows-x64.tar.gz"
+url_api = "https://api.github.com/repos/desktop/dugite-native/releases/assets/733212860"
 
 [[tools."github:aria2/aria2"]]
 version = "1.37.0"
@@ -803,163 +734,6 @@ version_prefix = "release-"
 checksum = "sha256:67d015301eef0b612191212d564c5bb0a14b5b9c4796b76454276a4d28d9b288"
 url = "https://github.com/aria2/aria2/releases/download/release-1.37.0/aria2-1.37.0-win-64bit-build1.zip"
 url_api = "https://api.github.com/repos/aria2/aria2/releases/assets/135654444"
-
-[[tools."github:desktop/dugite-native"]]
-version = "2.56.1"
-backend = "github:desktop/dugite-native"
-specifiers = ["2.56.1"]
-
-[tools."github:desktop/dugite-native".options]
-asset_pattern = "dugite-native-v*-ubuntu-arm64.tar.gz"
-
-[tools."github:desktop/dugite-native"."platforms.linux-arm64"]
-checksum = "sha256:8626f036e1235f5b209d8331c368d85a9790988fb21a443e5f61662a178abcb6"
-checksum_source = "mise-versions"
-url = "https://github.com/desktop/dugite-native/releases/download/v2.56.1/dugite-native-v2.56.1-238326e-ubuntu-arm64.tar.gz"
-url_api = "https://api.github.com/repos/desktop/dugite-native/releases/assets/733212602"
-
-[[tools."github:desktop/dugite-native"]]
-version = "2.56.1"
-backend = "github:desktop/dugite-native"
-specifiers = ["2.56.1"]
-
-[tools."github:desktop/dugite-native".options]
-asset_pattern = "dugite-native-v*-ubuntu-x64.tar.gz"
-
-[tools."github:desktop/dugite-native"."platforms.linux-x64"]
-checksum = "sha256:e5bc3e8e80b57a5bcd8da18d59b23f5b39533d19019ac1d50b0bd34f051d111d"
-checksum_source = "mise-versions"
-url = "https://github.com/desktop/dugite-native/releases/download/v2.56.1/dugite-native-v2.56.1-238326e-ubuntu-x64.tar.gz"
-url_api = "https://api.github.com/repos/desktop/dugite-native/releases/assets/733212637"
-
-[[tools."github:desktop/dugite-native"]]
-version = "2.56.1"
-backend = "github:desktop/dugite-native"
-specifiers = ["2.56.1"]
-
-[tools."github:desktop/dugite-native".options]
-asset_pattern = "dugite-native-v*-macOS-arm64.tar.gz"
-
-[tools."github:desktop/dugite-native"."platforms.macos-arm64"]
-checksum = "sha256:a882ec6882416b57d212a22bac845ae27944f96cf73453a864f6a12c17863a79"
-checksum_source = "mise-versions"
-url = "https://github.com/desktop/dugite-native/releases/download/v2.56.1/dugite-native-v2.56.1-238326e-macOS-arm64.tar.gz"
-url_api = "https://api.github.com/repos/desktop/dugite-native/releases/assets/733212416"
-
-[[tools."github:desktop/dugite-native"]]
-version = "2.56.1"
-backend = "github:desktop/dugite-native"
-specifiers = ["2.56.1"]
-
-[tools."github:desktop/dugite-native".options]
-asset_pattern = "dugite-native-v*-macOS-x64.tar.gz"
-
-[tools."github:desktop/dugite-native"."platforms.macos-x64"]
-checksum = "sha256:3fdb0c2f102fe0273d64b5d5fb77315c19f2b4648a154593723cb9ed98f2bc7d"
-checksum_source = "mise-versions"
-url = "https://github.com/desktop/dugite-native/releases/download/v2.56.1/dugite-native-v2.56.1-238326e-macOS-x64.tar.gz"
-url_api = "https://api.github.com/repos/desktop/dugite-native/releases/assets/733212460"
-
-[[tools."github:desktop/dugite-native"]]
-version = "2.56.1"
-backend = "github:desktop/dugite-native"
-specifiers = ["2.56.1"]
-
-[tools."github:desktop/dugite-native".options]
-asset_pattern = "dugite-native-v*-windows-arm64.tar.gz"
-
-[tools."github:desktop/dugite-native"."platforms.windows-arm64"]
-checksum = "sha256:c30eef9fc273f4f56f795b4be713726f8a2fd35832633f4e4b9f51a6f0cf8198"
-checksum_source = "mise-versions"
-url = "https://github.com/desktop/dugite-native/releases/download/v2.56.1/dugite-native-v2.56.1-238326e-windows-arm64.tar.gz"
-url_api = "https://api.github.com/repos/desktop/dugite-native/releases/assets/733212797"
-
-[[tools."github:desktop/dugite-native"]]
-version = "2.56.1"
-backend = "github:desktop/dugite-native"
-specifiers = ["2.56.1"]
-
-[tools."github:desktop/dugite-native".options]
-asset_pattern = "dugite-native-v*-windows-x64.tar.gz"
-
-[tools."github:desktop/dugite-native"."platforms.windows-x64"]
-checksum = "sha256:e9fa2c78952aa2c2154c26dbd4999f93269896e9fc902fa9fe840412d4ffdb04"
-checksum_source = "mise-versions"
-url = "https://github.com/desktop/dugite-native/releases/download/v2.56.1/dugite-native-v2.56.1-238326e-windows-x64.tar.gz"
-url_api = "https://api.github.com/repos/desktop/dugite-native/releases/assets/733212860"
-
-[[tools."github:unixwin/niubash"]]
-version = "1.5.1"
-backend = "github:unixwin/niubash"
-specifiers = ["1.5.1"]
-
-[tools."github:unixwin/niubash".options]
-asset_pattern = "niubash-v*-win-arm64.7z"
-
-[tools."github:unixwin/niubash"."platforms.windows-arm64"]
-checksum = "sha256:4cc1ec4f7cac37b0a13cea0485d4e413fdda70bfc96b89706cd44630d6d6164c"
-checksum_source = "mise-versions"
-url = "https://github.com/unixwin/niubash/releases/download/v1.5.1/niubash-v1.5.1-win-arm64.7z"
-url_api = "https://api.github.com/repos/unixwin/niubash/releases/assets/779210812"
-
-[[tools."github:unixwin/niubash"]]
-version = "1.5.1"
-backend = "github:unixwin/niubash"
-specifiers = ["1.5.1"]
-
-[tools."github:unixwin/niubash".options]
-asset_pattern = "niubash-v*-win-x64.7z"
-
-[tools."github:unixwin/niubash"."platforms.windows-x64"]
-checksum = "sha256:afc4d6983d3e670d839e20f584d3f5cc6ddc2bef0223c4992020152a7b10dcdd"
-checksum_source = "mise-versions"
-url = "https://github.com/unixwin/niubash/releases/download/v1.5.1/niubash-v1.5.1-win-x64.7z"
-url_api = "https://api.github.com/repos/unixwin/niubash/releases/assets/779210835"
-
-[[tools."http:busybox-w32"]]
-version = "FRP-6354-g5f09fb446"
-backend = "http:busybox-w32"
-specifiers = ["FRP-6354-g5f09fb446"]
-
-[tools."http:busybox-w32"."platforms.windows-arm64"]
-checksum = "sha256:ef426a4967f0a4657343242e85c290a8fb3272c6145c230439c587a0a97f9969"
-url = "https://frippery.org/files/busybox/busybox-w64a-FRP-6354-g5f09fb446.exe"
-
-[tools."http:busybox-w32"."platforms.windows-x64"]
-checksum = "sha256:95343c871869cc0ab57ecec26b2f9af0370eb9c954f7e5ddd017163e4e0d09a0"
-url = "https://frippery.org/files/busybox/busybox-w64-FRP-6354-g5f09fb446.exe"
-
-[[tools."http:qtcreator"]]
-version = "21.0.0"
-backend = "http:qtcreator"
-specifiers = ["21.0.0"]
-
-[tools."http:qtcreator".options]
-format = "raw"
-
-[tools."http:qtcreator"."platforms.linux-arm64"]
-checksum = "sha256:23c062adf873f8c2600b7321761e296b95c52262043431c72be940f5d6aa2936"
-url = "https://download.qt.io/official_releases/qtcreator/21.0/21.0.0/installer_source/linux_arm64/qtcreator.7z"
-
-[tools."http:qtcreator"."platforms.linux-x64"]
-checksum = "sha256:03df9b400d83c1122a73a7df213f2ab95d3ef209ed93d0a3ca57b526e9bbfe60"
-url = "https://download.qt.io/official_releases/qtcreator/21.0/21.0.0/installer_source/linux_x64/qtcreator.7z"
-
-[tools."http:qtcreator"."platforms.macos-arm64"]
-checksum = "sha256:e58e41c36c120cebab12cd07dd7bb4220b3333a9668cd1eb940a8660da7538f5"
-url = "https://download.qt.io/official_releases/qtcreator/21.0/21.0.0/installer_source/mac_x64/qtcreator-signed.7z"
-
-[tools."http:qtcreator"."platforms.macos-x64"]
-checksum = "sha256:e58e41c36c120cebab12cd07dd7bb4220b3333a9668cd1eb940a8660da7538f5"
-url = "https://download.qt.io/official_releases/qtcreator/21.0/21.0.0/installer_source/mac_x64/qtcreator-signed.7z"
-
-[tools."http:qtcreator"."platforms.windows-arm64"]
-checksum = "sha256:54bc0888251d41b9613e092887b5388d51a8395da177c087e8968cd71f1b5a34"
-url = "https://download.qt.io/official_releases/qtcreator/21.0/21.0.0/installer_source/windows_arm64/qtcreator.7z"
-
-[tools."http:qtcreator"."platforms.windows-x64"]
-checksum = "sha256:87c4cc1a92a59ee7cc5fa8d8ab6255eb4996934fb397c8e36c4c6e6dfefb9af6"
-url = "https://download.qt.io/official_releases/qtcreator/21.0/21.0.0/installer_source/windows_x64/qtcreator.7z"
 
 [[tools.jactionlint]]
 version = "2.6.0"
@@ -1007,13 +781,29 @@ version = "2.0.15"
 backend = "github:micro-editor/micro"
 specifiers = ["2.0.15"]
 
-[tools.micro.options]
-asset_pattern = "micro-*-linux-arm64.tar.gz"
-
 [tools.micro."platforms.linux-arm64"]
 checksum = "sha256:5ca127857bf5500be3879f1a70b27556e737a49da04a1be5334de9e8e8781ad9"
+checksum_source = "mise-versions"
 url = "https://github.com/micro-editor/micro/releases/download/v2.0.15/micro-2.0.15-linux-arm64.tar.gz"
 url_api = "https://api.github.com/repos/micro-editor/micro/releases/assets/334842990"
+
+[tools.micro."platforms.macos-arm64"]
+checksum = "sha256:2ff285cc49f2ac3f7a6e9110e2dabd3c848b73eed56a8396d627c0af80a34624"
+checksum_source = "mise-versions"
+url = "https://github.com/micro-editor/micro/releases/download/v2.0.15/micro-2.0.15-macos-arm64.tar.gz"
+url_api = "https://api.github.com/repos/micro-editor/micro/releases/assets/334842985"
+
+[tools.micro."platforms.macos-x64"]
+checksum = "sha256:d765b9bdd6478c4f5a3cbd5a93ebe7bab2b9cec30b5350016975cf1045855cee"
+checksum_source = "mise-versions"
+url = "https://github.com/micro-editor/micro/releases/download/v2.0.15/micro-2.0.15-osx.tar.gz"
+url_api = "https://api.github.com/repos/micro-editor/micro/releases/assets/334842967"
+
+[tools.micro."platforms.windows-arm64"]
+checksum = "sha256:c3d5acd5fc05afd65b7dcad3a18e0c08148e4885b4044be8d19e22a8efbf670b"
+checksum_source = "mise-versions"
+url = "https://github.com/micro-editor/micro/releases/download/v2.0.15/micro-2.0.15-win-arm64.zip"
+url_api = "https://api.github.com/repos/micro-editor/micro/releases/assets/334842963"
 
 [[tools.micro]]
 version = "2.0.15"
@@ -1034,51 +824,32 @@ backend = "github:micro-editor/micro"
 specifiers = ["2.0.15"]
 
 [tools.micro.options]
-asset_pattern = "micro-*-macos-arm64.tar.gz"
-
-[tools.micro."platforms.macos-arm64"]
-checksum = "sha256:2ff285cc49f2ac3f7a6e9110e2dabd3c848b73eed56a8396d627c0af80a34624"
-url = "https://github.com/micro-editor/micro/releases/download/v2.0.15/micro-2.0.15-macos-arm64.tar.gz"
-url_api = "https://api.github.com/repos/micro-editor/micro/releases/assets/334842985"
-
-[[tools.micro]]
-version = "2.0.15"
-backend = "github:micro-editor/micro"
-specifiers = ["2.0.15"]
-
-[tools.micro.options]
-asset_pattern = "micro-*-osx.tar.gz"
-
-[tools.micro."platforms.macos-x64"]
-checksum = "sha256:d765b9bdd6478c4f5a3cbd5a93ebe7bab2b9cec30b5350016975cf1045855cee"
-url = "https://github.com/micro-editor/micro/releases/download/v2.0.15/micro-2.0.15-osx.tar.gz"
-url_api = "https://api.github.com/repos/micro-editor/micro/releases/assets/334842967"
-
-[[tools.micro]]
-version = "2.0.15"
-backend = "github:micro-editor/micro"
-specifiers = ["2.0.15"]
-
-[tools.micro.options]
-asset_pattern = "micro-*-win-arm64.zip"
-
-[tools.micro."platforms.windows-arm64"]
-checksum = "sha256:c3d5acd5fc05afd65b7dcad3a18e0c08148e4885b4044be8d19e22a8efbf670b"
-url = "https://github.com/micro-editor/micro/releases/download/v2.0.15/micro-2.0.15-win-arm64.zip"
-url_api = "https://api.github.com/repos/micro-editor/micro/releases/assets/334842963"
-
-[[tools.micro]]
-version = "2.0.15"
-backend = "github:micro-editor/micro"
-specifiers = ["2.0.15"]
-
-[tools.micro.options]
 asset_pattern = "micro-*-win64.zip"
 
 [tools.micro."platforms.windows-x64"]
 checksum = "sha256:90635c53c11aa2a0d997f5e3ed43528877740725500207640b29551cef18479b"
 url = "https://github.com/micro-editor/micro/releases/download/v2.0.15/micro-2.0.15-win64.zip"
 url_api = "https://api.github.com/repos/micro-editor/micro/releases/assets/334842961"
+
+[[tools.niubash]]
+version = "1.5.1"
+backend = "github:unixwin/niubash"
+specifiers = ["1.5.1"]
+
+[tools.niubash.options]
+asset_pattern = "niubash-v*-win-{{ arch() }}.7z"
+
+[tools.niubash."platforms.windows-arm64"]
+checksum = "sha256:4cc1ec4f7cac37b0a13cea0485d4e413fdda70bfc96b89706cd44630d6d6164c"
+checksum_source = "mise-versions"
+url = "https://github.com/unixwin/niubash/releases/download/v1.5.1/niubash-v1.5.1-win-arm64.7z"
+url_api = "https://api.github.com/repos/unixwin/niubash/releases/assets/779210812"
+
+[tools.niubash."platforms.windows-x64"]
+checksum = "sha256:afc4d6983d3e670d839e20f584d3f5cc6ddc2bef0223c4992020152a7b10dcdd"
+checksum_source = "mise-versions"
+url = "https://github.com/unixwin/niubash/releases/download/v1.5.1/niubash-v1.5.1-win-x64.7z"
+url_api = "https://api.github.com/repos/unixwin/niubash/releases/assets/779210835"
 
 [[tools.pinact]]
 version = "5.0.2"
@@ -1173,6 +944,16 @@ provenance = "github-attestations"
 checksum = "sha256:355ee61b8207b91574491b1c6dc9b0ebb4408fc56bfafe498f3ef439314b52dc"
 url = "https://github.com/astral-sh/python-build-standalone/releases/download/20261110/cpython-3.12.16+20261110-x86_64-pc-windows-msvc-install_only_stripped.tar.gz"
 provenance = "github-attestations"
+
+[[tools.qt]]
+version = "6.12.1"
+backend = "vfox:qt"
+specifiers = ["6.12.1"]
+
+[[tools.qt-creator]]
+version = "21.0.0"
+backend = "vfox:qt-creator"
+specifiers = ["21.0.0"]
 
 [[tools.ruff]]
 version = "0.17.4"
@@ -1343,22 +1124,11 @@ version = "0.13.7"
 backend = "github:astral-sh/uv"
 specifiers = ["0.13.7"]
 
-[tools.uv.options]
-asset_pattern = "uv-aarch64-unknown-linux-gnu.tar.gz"
-
 [tools.uv."platforms.linux-arm64"]
 checksum = "sha256:71279f8d3c67241e807b9d8db872d1bf541579fb9f08b7d1eb1682196d1e57dc"
 url = "https://github.com/astral-sh/uv/releases/download/0.13.7/uv-aarch64-unknown-linux-gnu.tar.gz"
 url_api = "https://api.github.com/repos/astral-sh/uv/releases/assets/704009469"
 provenance = "github-attestations"
-
-[[tools.uv]]
-version = "0.13.7"
-backend = "github:astral-sh/uv"
-specifiers = ["0.13.7"]
-
-[tools.uv.options]
-asset_pattern = "uv-x86_64-unknown-linux-gnu.tar.gz"
 
 [tools.uv."platforms.linux-x64"]
 checksum = "sha256:c5221ff41b7892bfc223543883600125f6a47fe845093e0f5bdff4f359196d83"
@@ -1366,27 +1136,11 @@ url = "https://github.com/astral-sh/uv/releases/download/0.13.7/uv-x86_64-unknow
 url_api = "https://api.github.com/repos/astral-sh/uv/releases/assets/704009823"
 provenance = "github-attestations"
 
-[[tools.uv]]
-version = "0.13.7"
-backend = "github:astral-sh/uv"
-specifiers = ["0.13.7"]
-
-[tools.uv.options]
-asset_pattern = "uv-aarch64-apple-darwin.tar.gz"
-
 [tools.uv."platforms.macos-arm64"]
 checksum = "sha256:81b811b57e4624df7ed3aac148e0359100d9962f3d9dce00aec533dc2e086731"
 url = "https://github.com/astral-sh/uv/releases/download/0.13.7/uv-aarch64-apple-darwin.tar.gz"
 url_api = "https://api.github.com/repos/astral-sh/uv/releases/assets/704009442"
 provenance = "github-attestations"
-
-[[tools.uv]]
-version = "0.13.7"
-backend = "github:astral-sh/uv"
-specifiers = ["0.13.7"]
-
-[tools.uv.options]
-asset_pattern = "uv-x86_64-apple-darwin.tar.gz"
 
 [tools.uv."platforms.macos-x64"]
 checksum = "sha256:20c47e4c1f630b8abaff8c291fa9b9aa300fef92c4fbff95adf198b55287cda7"
@@ -1394,30 +1148,58 @@ url = "https://github.com/astral-sh/uv/releases/download/0.13.7/uv-x86_64-apple-
 url_api = "https://api.github.com/repos/astral-sh/uv/releases/assets/704009775"
 provenance = "github-attestations"
 
-[[tools.uv]]
-version = "0.13.7"
-backend = "github:astral-sh/uv"
-specifiers = ["0.13.7"]
-
-[tools.uv.options]
-asset_pattern = "uv-aarch64-pc-windows-msvc.zip"
-
 [tools.uv."platforms.windows-arm64"]
 checksum = "sha256:505d9e65e7692bac3ddf98c66754aa26c5050c409c184af30a881a0a72cc85e3"
 url = "https://github.com/astral-sh/uv/releases/download/0.13.7/uv-aarch64-pc-windows-msvc.zip"
 url_api = "https://api.github.com/repos/astral-sh/uv/releases/assets/704009439"
 provenance = "github-attestations"
 
-[[tools.uv]]
-version = "0.13.7"
-backend = "github:astral-sh/uv"
-specifiers = ["0.13.7"]
-
-[tools.uv.options]
-asset_pattern = "uv-x86_64-pc-windows-msvc.zip"
-
 [tools.uv."platforms.windows-x64"]
 checksum = "sha256:0cdc5b38fe5a8168ed6a25814f5ba43c21d313dd3187314fccb37b7cec46e021"
 url = "https://github.com/astral-sh/uv/releases/download/0.13.7/uv-x86_64-pc-windows-msvc.zip"
 url_api = "https://api.github.com/repos/astral-sh/uv/releases/assets/704009796"
 provenance = "github-attestations"
+
+[[tools.vscodium]]
+version = "1.143.17232"
+backend = "github:VSCodium/vscodium"
+specifiers = ["1.143.17232"]
+
+[tools.vscodium.options]
+asset_pattern = 'VSCodium-{{ os(macos="darwin", windows="win32") }}-{{ arch() }}-*.{% if os() == "linux" %}tar.gz{% else %}zip{% endif %}'
+
+[tools.vscodium."platforms.linux-arm64"]
+checksum = "sha256:9f270ae242561812acd02be9cf5c13c848da359b356327adfe44b815a9532309"
+checksum_source = "mise-versions"
+url = "https://github.com/VSCodium/vscodium/releases/download/1.143.17232/VSCodium-linux-arm64-1.143.17232.tar.gz"
+url_api = "https://api.github.com/repos/VSCodium/vscodium/releases/assets/684463216"
+
+[tools.vscodium."platforms.linux-x64"]
+checksum = "sha256:ca1895aa040bd91a09c709d79eac7862d8c1aa0237fdc25b503deeb8bcd87efd"
+checksum_source = "mise-versions"
+url = "https://github.com/VSCodium/vscodium/releases/download/1.143.17232/VSCodium-linux-x64-1.143.17232.tar.gz"
+url_api = "https://api.github.com/repos/VSCodium/vscodium/releases/assets/684484790"
+
+[tools.vscodium."platforms.macos-arm64"]
+checksum = "sha256:ade8f5e0ebf47e5ea9e2478844f150c68e43def192b6f8be05d0329d25ec0917"
+checksum_source = "mise-versions"
+url = "https://github.com/VSCodium/vscodium/releases/download/1.143.17232/VSCodium-darwin-arm64-1.143.17232.zip"
+url_api = "https://api.github.com/repos/VSCodium/vscodium/releases/assets/684489107"
+
+[tools.vscodium."platforms.macos-x64"]
+checksum = "sha256:6f11e188a16decf417623a94593370ee87fc40445d09c0ff49e30af57a5087f5"
+checksum_source = "mise-versions"
+url = "https://github.com/VSCodium/vscodium/releases/download/1.143.17232/VSCodium-darwin-x64-1.143.17232.zip"
+url_api = "https://api.github.com/repos/VSCodium/vscodium/releases/assets/684575194"
+
+[tools.vscodium."platforms.windows-arm64"]
+checksum = "sha256:fa90eb32767212403885e01aa1b8b872ed786fa000e6ef96570f95ffbc8bb3eb"
+checksum_source = "mise-versions"
+url = "https://github.com/VSCodium/vscodium/releases/download/1.143.17232/VSCodium-win32-arm64-1.143.17232.zip"
+url_api = "https://api.github.com/repos/VSCodium/vscodium/releases/assets/684593455"
+
+[tools.vscodium."platforms.windows-x64"]
+checksum = "sha256:a1090868af8ac0ac04c22d79fdd02246fa115a78daf38a741d8db06df1753c1d"
+checksum_source = "mise-versions"
+url = "https://github.com/VSCodium/vscodium/releases/download/1.143.17232/VSCodium-win32-x64-1.143.17232.zip"
+url_api = "https://api.github.com/repos/VSCodium/vscodium/releases/assets/684578339"

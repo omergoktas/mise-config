@@ -20,7 +20,9 @@ trusted_config_paths = ["~/Projeler/Yastik"]
 locked = true
 
 [plugins]
-android-sdk = "https://github.com/omergoktas/mise-android-sdk/archive/9d9f6863ceda66caaf23011bf3e0cb45ce2a3187.zip"
+qt = "https://github.com/omergoktas/mise-qt/archive/8403ffd5584fbdb17fb64a17cc2a16c0e2f44687.zip"
+qt-creator = "https://github.com/omergoktas/mise-qt-creator/archive/65a6d4aef6d7add84c51c6f6c512f6da3b19f79c.zip"
+android-sdk = "https://github.com/omergoktas/mise-android-sdk/archive/9dbbe1163181e500cb19987ea3145e0f6af02ada.zip"
 
 [tools]
 python = "3.12.16"
@@ -35,134 +37,60 @@ tombi = "1.11.2"
 tssh = "0.1.27"
 trzsz-go = "1.2.0"
 fnox = "1.51.0"
+uv = "0.13.7"
+qt-creator = "21.0.0"
+qt = { version = "6.12.1", docs = "all" }
 "conda:include-what-you-use" = { version = "0.27", os = ["macos", "linux", "windows/x64"] }
 "conda:aria2" = { version = "1.37.0", os = ["macos", "linux"] }
 "conda:benchmark" = { version = "1.10.0", os = ["macos", "linux", "windows/x64"] }
 "conda:tree" = { version = "2.3.2", os = ["macos", "linux"] }
-
-[tools.uv]
-version = "0.13.7"
-
-[tools.uv.platforms]
-macos-arm64 = { asset_pattern = "uv-aarch64-apple-darwin.tar.gz" }
-macos-x64 = { asset_pattern = "uv-x86_64-apple-darwin.tar.gz" }
-linux-arm64 = { asset_pattern = "uv-aarch64-unknown-linux-gnu.tar.gz" }
-linux-x64 = { asset_pattern = "uv-x86_64-unknown-linux-gnu.tar.gz" }
-windows-arm64 = { asset_pattern = "uv-aarch64-pc-windows-msvc.zip" }
-windows-x64 = { asset_pattern = "uv-x86_64-pc-windows-msvc.zip" }
+"github:aria2/aria2" = { version = "1.37.0", version_prefix = "release-", os = ["windows/x64"], asset_pattern = "aria2-*-win-64bit-build1.zip" }
+clangd = { version = "23.1.5", os = ["linux", "windows"], matching = "clangd", strip_components = 1, bin_path = "bin" }
+niubash = { version = "1.5.1", os = ["windows"], asset_pattern = "{% raw %}niubash-v*-win-{{ arch() }}.7z{% endraw %}", strip_components = 1, bin_path = "winuxcmd/bin", postinstall = "powershell ni -f ~/.niubash/.setup-done >nul" }
 
 [tools.micro]
 version = "2.0.15"
 
 [tools.micro.platforms]
-macos-arm64 = { asset_pattern = "micro-*-macos-arm64.tar.gz" }
-macos-x64 = { asset_pattern = "micro-*-osx.tar.gz" }
-linux-arm64 = { asset_pattern = "micro-*-linux-arm64.tar.gz" }
 linux-x64 = { asset_pattern = "micro-*-linux64-static.tar.gz" }
-windows-arm64 = { asset_pattern = "micro-*-win-arm64.zip" }
 windows-x64 = { asset_pattern = "micro-*-win64.zip" }
 
 [tools.android-sdk]
-version = "23.0"
-lazy = true
+version = "pool"
+owner = "global"
+os = ["macos", "linux/x64", "windows"]
 packages = '''
-{%- if os() == "linux" and arch() == "arm64" -%}
-{%- elif os() == "windows" and arch() == "arm64" -%}
 platform-tools
-{%- else -%}
-platform-tools emulator system-images;android-37.0;google_apis;{{ arch(x64="x86_64", arm64="arm64-v8a") }}
-{%- endif -%}
+{% if os() != "windows" or arch() != "arm64" -%}
+emulator
+system-images;android-37.0;google_apis;{{ arch(arm64="arm64-v8a", x64="x86_64") }}
+{% endif -%}
 '''
 
-[tools."github:aria2/aria2"]
-version = "1.37.0"
-version_prefix = "release-"
-os = ["windows/x64"]
-
-[tools."github:aria2/aria2".platforms]
-windows-x64 = { asset_pattern = "aria2-*-win-64bit-build1.zip" }
-
-[tools."github:desktop/dugite-native"]
+[tools.git]
 version = "2.56.1"
+asset_pattern = '{% raw %}dugite-native-v*-{{ os(macos="macOS", linux="ubuntu") }}-{{ arch() }}.tar.gz{% endraw %}'
+bin_path = '{% if os() == "windows" %}cmd{% else %}bin{% endif %}'
 
-[tools."github:desktop/dugite-native".platforms]
-macos-arm64 = { asset_pattern = "dugite-native-v*-macOS-arm64.tar.gz", bin_path = "bin" }
-macos-x64 = { asset_pattern = "dugite-native-v*-macOS-x64.tar.gz", bin_path = "bin" }
-linux-arm64 = { asset_pattern = "dugite-native-v*-ubuntu-arm64.tar.gz", bin_path = "bin" }
-linux-x64 = { asset_pattern = "dugite-native-v*-ubuntu-x64.tar.gz", bin_path = "bin" }
-windows-arm64 = { asset_pattern = "dugite-native-v*-windows-arm64.tar.gz", bin_path = "cmd" }
-windows-x64 = { asset_pattern = "dugite-native-v*-windows-x64.tar.gz", bin_path = "cmd" }
-
-[tools."github:unixwin/niubash"]
-version = "1.5.1"
-os = ["windows"]
-strip_components = 1
-bin_path = "winuxcmd/bin"
-postinstall = "powershell ni -f ~/.niubash/.setup-done >nul"
-
-[tools."github:unixwin/niubash".platforms]
-windows-arm64 = { asset_pattern = "niubash-v*-win-arm64.7z" }
-windows-x64 = { asset_pattern = "niubash-v*-win-x64.7z" }
-
-[tools."http:busybox-w32"]
+[tools.busybox]
 version = "FRP-6354-g5f09fb446"
 os = ["windows"]
+bin = "busybox.exe"
 bin_path = "links"
-postinstall = 'for %f in ("%MISE_TOOL_INSTALL_PATH%\links\busybox-w64*.exe") do @(for %c in (awk bc bunzip2 bzcat bzip2 dc ed gunzip gzip hd iconv lzcat lzma uncompress unlzma unxz uudecode uuencode uuidgen wget xz xzcat zcat) do @"%~f" ln -f "%~f" "%MISE_TOOL_INSTALL_PATH%\links\%c.exe")'
+url = 'https://frippery.org/files/busybox/busybox-w64{{ arch(arm64="a", x64="") }}-{{ version }}.exe'
+postinstall = 'for %c in (awk bc bunzip2 bzcat bzip2 dc ed gunzip gzip hd iconv lzcat lzma uncompress unlzma unxz uudecode uuencode uuidgen wget xz xzcat zcat) do @"%MISE_TOOL_INSTALL_PATH%\links\busybox.exe" ln -f "%MISE_TOOL_INSTALL_PATH%\links\busybox.exe" "%MISE_TOOL_INSTALL_PATH%\links\%c.exe"'
 
-[tools."http:busybox-w32".platforms]
-windows-arm64 = { url = "https://frippery.org/files/busybox/busybox-w64a-{{ version }}.exe" }
-windows-x64 = { url = "https://frippery.org/files/busybox/busybox-w64-{{ version }}.exe" }
-
-[tools.clangd]
-version = "23.1.5"
-os = ["linux", "windows"]
-strip_components = 1
-bin_path = "bin"
-
-[tools.clangd.platforms]
-linux-arm64 = { asset_pattern = "llvm-minimal-clangd-*-linux-arm64.tar.xz" }
-linux-x64 = { asset_pattern = "llvm-minimal-clangd-*-linux-amd64.tar.xz" }
-windows-arm64 = { asset_pattern = "llvm-minimal-clangd-*-windows-arm64.tar.xz" }
-windows-x64 = { asset_pattern = "llvm-minimal-clangd-*-windows-amd64.tar.xz" }
-
-[tools."http:qtcreator"]
-version = "21.0.0"
-# Workaround: mise's own 7z unpacking drops symbolic links and executable bits.
-format = "raw"
-bin = "qtcreator.7z"
-bin_path = "launcher"
-postinstall = '''
-{%- if os() == "macos" -%}
-cd "$MISE_TOOL_INSTALL_PATH" && mv launcher/qtcreator.7z . && /usr/bin/tar -xf qtcreator.7z && rm qtcreator.7z && printf '%s\n' '#!/bin/sh' 'exec "$(dirname "$0")/../Qt Creator.app/Contents/MacOS/Qt Creator" "$@"' > launcher/qtcreator && chmod +x launcher/qtcreator
-{%- elif os() == "linux" -%}
-cd "$MISE_TOOL_INSTALL_PATH" && mv launcher/qtcreator.7z . && bsdtar -xf qtcreator.7z && rm qtcreator.7z && printf '%s\n' '#!/bin/sh' 'exec "$(dirname "$0")/../bin/qtcreator" "$@"' > launcher/qtcreator && chmod +x launcher/qtcreator
-{%- elif os() == "windows" -%}
-cd /d "%MISE_TOOL_INSTALL_PATH%" && move launcher\qtcreator.7z . >nul && %SystemRoot%\System32\tar.exe -xf qtcreator.7z && del qtcreator.7z && (echo @"%~dp0..\bin\qtcreator.exe" %*)> launcher\qtcreator.cmd && for /f "tokens=1,2 delims=." %v in ("%MISE_TOOL_VERSION%") do @for %a in ("qtcreatorcdbext {{ arch(x64="0b38ca5fbebce9883f43a94d362a969df7b6b33c70ad3a6d358e15557c67c123", arm64="7d88e2abe0108bd0b21a4c68fdea78613c68ba9a1ece12f3a25f68a4b1e4b8c8") }}" "wininterrupt {{ arch(x64="c3c67151a3debfee5e572df6e7428696dca741e2460094a960e5df050656c36c", arm64="3edc8b7e78deb7ed10f35b3642699c010da737ebe4efaec3486b79a8a196df8e") }}") do @for /f "tokens=1,2" %b in (%a) do @((%SystemRoot%\System32\curl.exe -fsSLo %b.7z https://download.qt.io/official_releases/qtcreator/%v.%w/%MISE_TOOL_VERSION%/installer_source/windows_{{ arch() }}/%b.7z && %SystemRoot%\System32\certutil.exe -hashfile %b.7z SHA256 | %SystemRoot%\System32\findstr.exe /x /c:%c >nul && %SystemRoot%\System32\tar.exe -xf %b.7z && del %b.7z) || (del %b.7z 2>nul & echo %b.7z failed its download, checksum or unpacking 1>&2 & exit 1))
-{%- endif -%}
-'''
-
-[tools."http:qtcreator".platforms]
-macos-arm64 = { url = '''https://download.qt.io/official_releases/qtcreator/{{ version | split(pat=".") | slice(end=2) | join(sep=".") }}/{{ version }}/installer_source/mac_x64/qtcreator-signed.7z''' }
-macos-x64 = { url = '''https://download.qt.io/official_releases/qtcreator/{{ version | split(pat=".") | slice(end=2) | join(sep=".") }}/{{ version }}/installer_source/mac_x64/qtcreator-signed.7z''' }
-linux-arm64 = { url = '''https://download.qt.io/official_releases/qtcreator/{{ version | split(pat=".") | slice(end=2) | join(sep=".") }}/{{ version }}/installer_source/linux_arm64/qtcreator.7z''' }
-linux-x64 = { url = '''https://download.qt.io/official_releases/qtcreator/{{ version | split(pat=".") | slice(end=2) | join(sep=".") }}/{{ version }}/installer_source/linux_x64/qtcreator.7z''' }
-windows-arm64 = { url = '''https://download.qt.io/official_releases/qtcreator/{{ version | split(pat=".") | slice(end=2) | join(sep=".") }}/{{ version }}/installer_source/windows_arm64/qtcreator.7z''' }
-windows-x64 = { url = '''https://download.qt.io/official_releases/qtcreator/{{ version | split(pat=".") | slice(end=2) | join(sep=".") }}/{{ version }}/installer_source/windows_x64/qtcreator.7z''' }
-
-[tools."github:VSCodium/vscodium"]
+[tools.vscodium]
 version = "1.143.17232"
-
-[tools."github:VSCodium/vscodium".platforms]
-macos-arm64 = { asset_pattern = "VSCodium-darwin-arm64-*.zip", bin_path = "VSCodium.app/Contents/Resources/app/bin" }
-macos-x64 = { asset_pattern = "VSCodium-darwin-x64-*.zip", bin_path = "VSCodium.app/Contents/Resources/app/bin" }
-linux-arm64 = { asset_pattern = "VSCodium-linux-arm64-*.tar.gz", bin_path = "bin" }
-linux-x64 = { asset_pattern = "VSCodium-linux-x64-*.tar.gz", bin_path = "bin" }
-windows-arm64 = { asset_pattern = "VSCodium-win32-arm64-*.zip", bin_path = "bin" }
-windows-x64 = { asset_pattern = "VSCodium-win32-x64-*.zip", bin_path = "bin" }
+asset_pattern = '{% raw %}VSCodium-{{ os(macos="darwin", windows="win32") }}-{{ arch() }}-*.{% if os() == "linux" %}tar.gz{% else %}zip{% endif %}{% endraw %}'
+bin_path = '{% if os() == "macos" %}VSCodium.app/Contents/Resources/app/bin{% else %}bin{% endif %}'
 
 [tool_alias]
+busybox = "http:busybox-w32"
 clangd = "github:omergoktas/llvm-minimal"
+git = "github:desktop/dugite-native"
+niubash = "github:unixwin/niubash"
+vscodium = "github:VSCodium/vscodium"
 # Workaround: aqua's recipes hand Windows ARM64 the x64 build of these two.
 micro = "github:micro-editor/micro"
 uv = "github:astral-sh/uv"
@@ -171,7 +99,6 @@ uv = "github:astral-sh/uv"
 "dnf:bc" = "latest"
 "dnf:bind-utils" = "latest"
 "dnf:binutils" = "latest"
-"dnf:bsdtar" = "latest"
 "dnf:bzip2" = "latest"
 "dnf:cpio" = "latest"
 "dnf:curl" = "latest"
@@ -189,13 +116,13 @@ uv = "github:astral-sh/uv"
 
 [env]
 # Workaround: a dotenv file keeps niubash's variables on Windows alone.
-_.file = { path = '''{% if os() == "windows" %}{{ xdg_config_home }}/mise/niubash/env{% endif %}''', expand = true }
-INPUTRC = '''{% if os() == "windows" %}{{ xdg_config_home }}/mise/niubash/inputrc{% endif %}'''
+_.file = { path = '''{% if os() == "windows" %}{{ mise_config_dir }}/niubash/env{% endif %}''', expand = true }
 RUFF_CACHE_DIR = '''{{ xdg_cache_home }}/ruff'''
-FNOX_CONFIG_DIR = '''{{ xdg_config_home }}/mise/fnox'''
-FNOX_AGE_KEY_FILE = '''{{ xdg_config_home }}/mise/fnox/keys/age-og.txt'''
-GIT_CONFIG_GLOBAL = '''{{ xdg_config_home }}/mise/git/config'''
+FNOX_CONFIG_DIR = '''{{ mise_config_dir }}/fnox'''
+FNOX_AGE_KEY_FILE = '''{{ mise_config_dir }}/fnox/keys/age-og.txt'''
+GIT_CONFIG_GLOBAL = '''{{ mise_config_dir }}/git/config'''
 EDITOR = "micro"
+DO_NOT_TRACK = "1"
 CLICOLOR_FORCE = "1"
 CMAKE_COLOR_DIAGNOSTICS = "TRUE"
 ATQT_TOOLS_DEBUG_HARDENING_ENABLED = "TRUE"
@@ -204,8 +131,8 @@ ATQT_TOOLS_DEBUG_HARDENING_ENABLED = "TRUE"
 [env.GIT_EXEC_PATH]
 tools = true
 value = '''
-{%- if tools["github:desktop/dugite-native"] is defined -%}
-  {{ tools["github:desktop/dugite-native"].path }}/
+{%- if tools.git is defined -%}
+  {{ tools.git.path }}/
   {%- if os() == "windows" -%}{{ arch(arm64="clangarm64", x64="mingw64") }}/{%- endif -%}
   libexec/git-core
 {%- endif -%}
@@ -214,8 +141,8 @@ value = '''
 [env.GIT_TEMPLATE_DIR]
 tools = true
 value = '''
-{%- if tools["github:desktop/dugite-native"] is defined -%}
-  {{ tools["github:desktop/dugite-native"].path }}/
+{%- if tools.git is defined -%}
+  {{ tools.git.path }}/
   {%- if os() == "windows" -%}{{ arch(arm64="clangarm64", x64="mingw64") }}/{%- endif -%}
   share/git-core/templates
 {%- endif -%}
@@ -224,8 +151,8 @@ value = '''
 [env.GIT_CONFIG_SYSTEM]
 tools = true
 value = '''
-{%- if tools["github:desktop/dugite-native"] is defined -%}
-  {{ tools["github:desktop/dugite-native"].path }}/etc/gitconfig
+{%- if tools.git is defined -%}
+  {{ tools.git.path }}/etc/gitconfig
 {%- endif -%}
 '''
 
@@ -233,21 +160,8 @@ value = '''
 postinstall = "mise run --skip-tools apps"
 postuninstall = "mise run --skip-tools apps"
 
-[task_templates.github.env]
-GIT_CONFIG_COUNT = "2"
-GIT_CONFIG_KEY_0 = "credential.helper"
-GIT_CONFIG_VALUE_0 = ""
-GIT_CONFIG_KEY_1 = "credential.https://github.com.helper"
-# $$ is mise's escape for $.
-GIT_CONFIG_VALUE_1 = '!f() { test "$1" = get && echo username=x-access-token && echo "password=$$GITHUB_TOKEN"; }; f'
-
-[tasks.bootstrap]
-description = "Install the Android SDK with its emulator's parts, as `mise bootstrap` does last"
-run = "mise install android-sdk"
-
 [tasks.gh]
 description = "Run GitHub's gh with your token, such as `mise run gh run list`"
-extends = "github"
 dir = "{{cwd}}"
 raw = true
 raw_args = true
@@ -255,7 +169,6 @@ run = "fnox exec --only GITHUB_TOKEN -- gh"
 
 [tasks.git]
 description = "Run git with your GitHub login, such as `mise run git push`"
-extends = "github"
 dir = "{{cwd}}"
 raw = true
 raw_args = true
@@ -266,28 +179,28 @@ description = "Open tssh's menu of the hosts in remotes.conf, a shell on the hos
 dir = "{{cwd}}"
 raw = true
 raw_args = true
-run = 'tssh -F "{{xdg_config_home}}/mise/remotes.conf" --dragfile'
+run = 'tssh -F "{{mise_config_dir}}/remotes.conf" --dragfile'
 
 [tasks."remote:linux"]
 description = "Open a shell on the Linux test box, or run a quoted command there, such as `mise run remote:linux 'uname -a'`"
 dir = "{{cwd}}"
 raw = true
 raw_args = true
-run = 'tssh -F "{{xdg_config_home}}/mise/remotes.conf" --dragfile linux-box'
+run = 'tssh -F "{{mise_config_dir}}/remotes.conf" --dragfile linux-box'
 
 [tasks."remote:windows"]
 description = "Open a shell on the Windows test box, or run a quoted command there, such as `mise run remote:windows 'uname -a'`"
 dir = "{{cwd}}"
 raw = true
 raw_args = true
-run = 'tssh -F "{{xdg_config_home}}/mise/remotes.conf" --dragfile windows-box'
+run = 'tssh -F "{{mise_config_dir}}/remotes.conf" --dragfile windows-box'
 
 [tasks."remote:kokpit"]
 description = "Open a shell on the kokpit server, or run a quoted command there, such as `mise run remote:kokpit 'uname -a'`"
 dir = "{{cwd}}"
 raw = true
 raw_args = true
-run = 'tssh -F "{{xdg_config_home}}/mise/remotes.conf" --dragfile kokpit'
+run = 'tssh -F "{{mise_config_dir}}/remotes.conf" --dragfile kokpit'
 
 [tasks."remote:upload"]
 description = "Upload files to a folder on a host of remotes.conf with trzsz, whose trz the host needs, such as `mise run remote:upload linux-box audit app.tar file.txt`"
@@ -297,7 +210,7 @@ arg "<host>" help="a host of remotes.conf, such as linux-box, windows-box or kok
 arg "<folder>" help="the folder on the host, relative to its home folder, made if missing"
 arg "<files>..." help="the files or folders here to upload"
 '''
-run = '''tssh -F "{{xdg_config_home}}/mise/remotes.conf"{% for file in usage.files %} --upload-file "{{file}}"{% endfor %} "{{usage.host}}" "mkdir -p '{{usage.folder}}' && trz -y -d '{{usage.folder}}'"'''
+run = '''tssh -F "{{mise_config_dir}}/remotes.conf"{% for file in usage.files %} --upload-file "{{file}}"{% endfor %} "{{usage.host}}" "mkdir -p '{{usage.folder}}' && trz -y -d '{{usage.folder}}'"'''
 
 [tasks.sound]
 description = "Run a Python script with the sound services' keys, such as `mise run sound make_sounds.py`"
