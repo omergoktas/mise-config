@@ -20,6 +20,7 @@ trusted_config_paths = ["~/Projeler/Yastik"]
 locked = true
 
 [plugins]
+git = "https://github.com/omergoktas/mise-git/archive/d77358b6455d40e5ac1a53bbf35b0b0128adc415.zip"
 qt = "https://github.com/omergoktas/mise-qt/archive/8403ffd5584fbdb17fb64a17cc2a16c0e2f44687.zip"
 qt-creator = "https://github.com/omergoktas/mise-qt-creator/archive/65a6d4aef6d7add84c51c6f6c512f6da3b19f79c.zip"
 android-sdk = "https://github.com/omergoktas/mise-android-sdk/archive/9dbbe1163181e500cb19987ea3145e0f6af02ada.zip"
@@ -32,6 +33,7 @@ ruff = "0.17.4"
 jactionlint = "2.6.0"
 pinact = "5.0.2"
 gh = "2.103.3"
+git = "2.56.1"
 tombi = "1.11.2"
 "pipx:copier" = "9.19.1"
 tssh = "0.1.27"
@@ -67,11 +69,6 @@ system-images;android-37.0;google_apis;{{ arch(arm64="arm64-v8a", x64="x86_64") 
 {% endif -%}
 '''
 
-[tools.git]
-version = "2.56.1"
-asset_pattern = '{% raw %}dugite-native-v*-{{ os(macos="macOS", linux="ubuntu") }}-{{ arch() }}.tar.gz{% endraw %}'
-bin_path = '{% if os() == "windows" %}cmd{% else %}bin{% endif %}'
-
 [tools.busybox]
 version = "FRP-6354-g5f09fb446"
 os = ["windows"]
@@ -88,7 +85,6 @@ bin_path = '{% if os() == "macos" %}VSCodium.app/Contents/Resources/app/bin{% el
 [tool_alias]
 busybox = "http:busybox-w32"
 clangd = "github:omergoktas/llvm-minimal"
-git = "github:desktop/dugite-native"
 niubash = "github:unixwin/niubash"
 vscodium = "github:VSCodium/vscodium"
 # Workaround: aqua's recipes hand Windows ARM64 the x64 build of these two.
@@ -126,35 +122,6 @@ DO_NOT_TRACK = "1"
 CLICOLOR_FORCE = "1"
 CMAKE_COLOR_DIAGNOSTICS = "TRUE"
 ATQT_TOOLS_DEBUG_HARDENING_ENABLED = "TRUE"
-
-# Workaround: dugite's git looks in fixed places and fails on HTTPS without these three.
-[env.GIT_EXEC_PATH]
-tools = true
-value = '''
-{%- if tools.git is defined -%}
-  {{ tools.git.path }}/
-  {%- if os() == "windows" -%}{{ arch(arm64="clangarm64", x64="mingw64") }}/{%- endif -%}
-  libexec/git-core
-{%- endif -%}
-'''
-
-[env.GIT_TEMPLATE_DIR]
-tools = true
-value = '''
-{%- if tools.git is defined -%}
-  {{ tools.git.path }}/
-  {%- if os() == "windows" -%}{{ arch(arm64="clangarm64", x64="mingw64") }}/{%- endif -%}
-  share/git-core/templates
-{%- endif -%}
-'''
-
-[env.GIT_CONFIG_SYSTEM]
-tools = true
-value = '''
-{%- if tools.git is defined -%}
-  {{ tools.git.path }}/etc/gitconfig
-{%- endif -%}
-'''
 
 [hooks]
 postinstall = "mise run --skip-tools apps"
