@@ -20,7 +20,7 @@ trusted_config_paths = ["~/Projeler/Yastik"]
 locked = true
 
 [plugins]
-git = "https://github.com/omergoktas/mise-git/archive/d77358b6455d40e5ac1a53bbf35b0b0128adc415.zip"
+git = "https://github.com/omergoktas/mise-git/archive/9bc8ec3f6d5f9efe930e2f79add2892caf7eb531.zip"
 qt = "https://github.com/omergoktas/mise-qt/archive/8403ffd5584fbdb17fb64a17cc2a16c0e2f44687.zip"
 qt-creator = "https://github.com/omergoktas/mise-qt-creator/archive/65a6d4aef6d7add84c51c6f6c512f6da3b19f79c.zip"
 android-sdk = "https://github.com/omergoktas/mise-android-sdk/archive/9dbbe1163181e500cb19987ea3145e0f6af02ada.zip"
