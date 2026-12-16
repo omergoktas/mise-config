@@ -23,11 +23,11 @@ locked = true
 git = "https://github.com/omergoktas/mise-git/archive/9bc8ec3f6d5f9efe930e2f79add2892caf7eb531.zip"
 qt = "https://github.com/omergoktas/mise-qt/archive/8403ffd5584fbdb17fb64a17cc2a16c0e2f44687.zip"
 qt-creator = "https://github.com/omergoktas/mise-qt-creator/archive/65a6d4aef6d7add84c51c6f6c512f6da3b19f79c.zip"
-android-sdk = "https://github.com/omergoktas/mise-android-sdk/archive/9dbbe1163181e500cb19987ea3145e0f6af02ada.zip"
+android-sdk = "https://github.com/omergoktas/mise-android-sdk/archive/6d0209d6222fbcc0a57750f21c3a4c5eaf6e4f9c.zip"
+winbash = "https://github.com/omergoktas/mise-winbash/archive/e95bac00a0c83f5644c91c44aa93b151632d9e44.zip"
 
 [tools]
 python = "3.12.16"
-"pipx:clang-format" = "23.1.5"
 "pipx:gersemi" = "0.29.2"
 ruff = "0.17.4"
 jactionlint = "2.6.0"
@@ -35,7 +35,7 @@ pinact = "5.0.2"
 gh = "2.103.3"
 git = "2.56.1"
 tombi = "1.11.2"
-"pipx:copier" = "9.19.1"
+copier = "9.19.1"
 tssh = "0.1.27"
 trzsz-go = "1.2.0"
 fnox = "1.51.0"
@@ -47,8 +47,8 @@ qt = { version = "6.12.1", docs = "all" }
 "conda:benchmark" = { version = "1.10.0", os = ["macos", "linux", "windows/x64"] }
 "conda:tree" = { version = "2.3.2", os = ["macos", "linux"] }
 "github:aria2/aria2" = { version = "1.37.0", version_prefix = "release-", os = ["windows/x64"], asset_pattern = "aria2-*-win-64bit-build1.zip" }
-clangd = { version = "23.1.5", os = ["linux", "windows"], matching = "clangd", strip_components = 1, bin_path = "bin" }
-niubash = { version = "1.5.1", os = ["windows"], asset_pattern = "{% raw %}niubash-v*-win-{{ arch() }}.7z{% endraw %}", strip_components = 1, bin_path = "winuxcmd/bin", postinstall = "powershell ni -f ~/.niubash/.setup-done >nul" }
+llvm-tools = { version = "23.1.5", os = ["macos/arm64", "linux", "windows"], matching = "tools", strip_components = 1, bin_path = "bin" }
+winbash = { version = "1.0.0", os = ["windows"], inputrc = "{{ mise_config_dir }}/winbash/inputrc" }
 
 [tools.micro]
 version = "2.0.15"
@@ -69,23 +69,13 @@ system-images;android-37.0;google_apis;{{ arch(arm64="arm64-v8a", x64="x86_64") 
 {% endif -%}
 '''
 
-[tools.busybox]
-version = "FRP-6354-g5f09fb446"
-os = ["windows"]
-bin = "busybox.exe"
-bin_path = "links"
-url = 'https://frippery.org/files/busybox/busybox-w64{{ arch(arm64="a", x64="") }}-{{ version }}.exe'
-postinstall = 'for %c in (awk bc bunzip2 bzcat bzip2 dc ed gunzip gzip hd iconv lzcat lzma uncompress unlzma unxz uudecode uuencode uuidgen wget xz xzcat zcat) do @"%MISE_TOOL_INSTALL_PATH%\links\busybox.exe" ln -f "%MISE_TOOL_INSTALL_PATH%\links\busybox.exe" "%MISE_TOOL_INSTALL_PATH%\links\%c.exe"'
-
 [tools.vscodium]
 version = "1.143.17232"
 asset_pattern = '{% raw %}VSCodium-{{ os(macos="darwin", windows="win32") }}-{{ arch() }}-*.{% if os() == "linux" %}tar.gz{% else %}zip{% endif %}{% endraw %}'
 bin_path = '{% if os() == "macos" %}VSCodium.app/Contents/Resources/app/bin{% else %}bin{% endif %}'
 
 [tool_alias]
-busybox = "http:busybox-w32"
-clangd = "github:omergoktas/llvm-minimal"
-niubash = "github:unixwin/niubash"
+llvm-tools = "github:omergoktas/llvm-minimal"
 vscodium = "github:VSCodium/vscodium"
 # Workaround: aqua's recipes hand Windows ARM64 the x64 build of these two.
 micro = "github:micro-editor/micro"
@@ -111,14 +101,14 @@ uv = "github:astral-sh/uv"
 "dnf:xxd" = "latest"
 
 [env]
-# Workaround: a dotenv file keeps niubash's variables on Windows alone.
-_.file = { path = '''{% if os() == "windows" %}{{ mise_config_dir }}/niubash/env{% endif %}''', expand = true }
 RUFF_CACHE_DIR = '''{{ xdg_cache_home }}/ruff'''
 FNOX_CONFIG_DIR = '''{{ mise_config_dir }}/fnox'''
 FNOX_AGE_KEY_FILE = '''{{ mise_config_dir }}/fnox/keys/age-og.txt'''
 GIT_CONFIG_GLOBAL = '''{{ mise_config_dir }}/git/config'''
 EDITOR = "micro"
 DO_NOT_TRACK = "1"
+GH_NO_UPDATE_NOTIFIER = "1"
+GH_NO_EXTENSION_UPDATE_NOTIFIER = "1"
 CLICOLOR_FORCE = "1"
 CMAKE_COLOR_DIAGNOSTICS = "TRUE"
 ATQT_TOOLS_DEBUG_HARDENING_ENABLED = "TRUE"

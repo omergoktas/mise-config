@@ -295,51 +295,6 @@ version = "pool"
 backend = "vfox:android-sdk"
 specifiers = ["pool"]
 
-[[tools.busybox]]
-version = "FRP-6354-g5f09fb446"
-backend = "http:busybox-w32"
-specifiers = ["FRP-6354-g5f09fb446"]
-
-[tools.busybox."platforms.windows-arm64"]
-checksum = "sha256:ef426a4967f0a4657343242e85c290a8fb3272c6145c230439c587a0a97f9969"
-url = "https://frippery.org/files/busybox/busybox-w64a-FRP-6354-g5f09fb446.exe"
-
-[tools.busybox."platforms.windows-x64"]
-checksum = "sha256:95343c871869cc0ab57ecec26b2f9af0370eb9c954f7e5ddd017163e4e0d09a0"
-url = "https://frippery.org/files/busybox/busybox-w64-FRP-6354-g5f09fb446.exe"
-
-[[tools.clangd]]
-version = "23.1.5"
-backend = "github:omergoktas/llvm-minimal"
-specifiers = ["23.1.5"]
-
-[tools.clangd.options]
-matching = "clangd"
-
-[tools.clangd."platforms.linux-arm64"]
-checksum = "sha256:1fce68e95b2b959ac8b033184c4bdb0333af69235759932ac9fa8e345c7ad05e"
-url = "https://github.com/omergoktas/llvm-minimal/releases/download/v23.1.5/llvm-minimal-clangd-23.1.5-linux-arm64.tar.xz"
-url_api = "https://api.github.com/repos/omergoktas/llvm-minimal/releases/assets/829921303"
-provenance = "github-attestations"
-
-[tools.clangd."platforms.linux-x64"]
-checksum = "sha256:0d7c540d7da8243e75cc471e997e5bf2593038fde70bac51330c9388323683f6"
-url = "https://github.com/omergoktas/llvm-minimal/releases/download/v23.1.5/llvm-minimal-clangd-23.1.5-linux-amd64.tar.xz"
-url_api = "https://api.github.com/repos/omergoktas/llvm-minimal/releases/assets/829921294"
-provenance = "github-attestations"
-
-[tools.clangd."platforms.windows-arm64"]
-checksum = "sha256:bafe09a77520523be5e9930c97d84b428e960c17415ae0bb630d542f1c22cfc9"
-url = "https://github.com/omergoktas/llvm-minimal/releases/download/v23.1.5/llvm-minimal-clangd-23.1.5-windows-arm64.tar.xz"
-url_api = "https://api.github.com/repos/omergoktas/llvm-minimal/releases/assets/829921293"
-provenance = "github-attestations"
-
-[tools.clangd."platforms.windows-x64"]
-checksum = "sha256:218db30c5c7779a4fdcfa4b79e867c869cf6afa600cce30ceb5d24b300eb60c1"
-url = "https://github.com/omergoktas/llvm-minimal/releases/download/v23.1.5/llvm-minimal-clangd-23.1.5-windows-amd64.tar.xz"
-url_api = "https://api.github.com/repos/omergoktas/llvm-minimal/releases/assets/829921295"
-provenance = "github-attestations"
-
 [[tools."conda:aria2"]]
 version = "1.37.0"
 backend = "conda:aria2"
@@ -595,6 +550,12 @@ checksum = "sha256:a7a7cb659ca45211c28b1f12e3c6c24e2d9036c3889ca00b400d10056ae8f
 url = "https://conda.anaconda.org/conda-forge/osx-64/tree-2.3.2-ha1e9b39_0.conda"
 conda_deps = []
 
+[[tools.copier]]
+version = "9.19.1"
+backend = "pypi:copier"
+specifiers = ["9.19.1"]
+uv = { path = "locks/copier/9.19.1", digest = "sha256:03b18928b8f22c0b3b64d0c087dbb2e79275d411a731d6170876a0a7c8023441" }
+
 [[tools.fnox]]
 version = "1.51.0"
 backend = "packslip:github.com/jdx/fnox"
@@ -761,6 +722,44 @@ url = "https://github.com/jdx/jactionlint/releases/download/v2.6.0/jactionlint_2
 signer = "sigstore-oidc:https://github.com/jdx/jactionlint/.github/workflows/release.yaml"
 repository_ids = { repository = "1404951382" }
 
+[[tools.llvm-tools]]
+version = "23.1.5"
+backend = "github:omergoktas/llvm-minimal"
+specifiers = ["23.1.5"]
+
+[tools.llvm-tools.options]
+matching = "tools"
+
+[tools.llvm-tools."platforms.linux-arm64"]
+checksum = "sha256:4dee3ff852d8c53bf1541db92f2afb33fd56eaf084377e37afb30f54c87b2510"
+url = "https://github.com/omergoktas/llvm-minimal/releases/download/v23.1.5/llvm-minimal-tools-23.1.5-linux-arm64.tar.xz"
+url_api = "https://api.github.com/repos/omergoktas/llvm-minimal/releases/assets/890650659"
+provenance = "github-attestations"
+
+[tools.llvm-tools."platforms.linux-x64"]
+checksum = "sha256:7044c8dd02c8fdf25af5906051b1496899dd639c541cd07bab32187ecfc6a5f9"
+url = "https://github.com/omergoktas/llvm-minimal/releases/download/v23.1.5/llvm-minimal-tools-23.1.5-linux-amd64.tar.xz"
+url_api = "https://api.github.com/repos/omergoktas/llvm-minimal/releases/assets/890650597"
+provenance = "github-attestations"
+
+[tools.llvm-tools."platforms.macos-arm64"]
+checksum = "sha256:c245e8a50911e232868bf5cf080e2cebc623a10225cc2d6225a6b2edaa82e10e"
+url = "https://github.com/omergoktas/llvm-minimal/releases/download/v23.1.5/llvm-minimal-tools-23.1.5-macos-arm64.tar.xz"
+url_api = "https://api.github.com/repos/omergoktas/llvm-minimal/releases/assets/890650701"
+provenance = "github-attestations"
+
+[tools.llvm-tools."platforms.windows-arm64"]
+checksum = "sha256:08266a911eff51cc42e69e38a912f9a774b1978d3f60f0b24f51de2e03a53cec"
+url = "https://github.com/omergoktas/llvm-minimal/releases/download/v23.1.5/llvm-minimal-tools-23.1.5-windows-arm64.tar.xz"
+url_api = "https://api.github.com/repos/omergoktas/llvm-minimal/releases/assets/890650776"
+provenance = "github-attestations"
+
+[tools.llvm-tools."platforms.windows-x64"]
+checksum = "sha256:ebb5e105c527c1ceb900a2be7dc5418e9f5f522693c9605e8bcdadf59d190153"
+url = "https://github.com/omergoktas/llvm-minimal/releases/download/v23.1.5/llvm-minimal-tools-23.1.5-windows-amd64.tar.xz"
+url_api = "https://api.github.com/repos/omergoktas/llvm-minimal/releases/assets/890650727"
+provenance = "github-attestations"
+
 [[tools.micro]]
 version = "2.0.15"
 backend = "github:micro-editor/micro"
@@ -816,26 +815,6 @@ checksum = "sha256:90635c53c11aa2a0d997f5e3ed43528877740725500207640b29551cef184
 url = "https://github.com/micro-editor/micro/releases/download/v2.0.15/micro-2.0.15-win64.zip"
 url_api = "https://api.github.com/repos/micro-editor/micro/releases/assets/334842961"
 
-[[tools.niubash]]
-version = "1.5.1"
-backend = "github:unixwin/niubash"
-specifiers = ["1.5.1"]
-
-[tools.niubash.options]
-asset_pattern = "niubash-v*-win-{{ arch() }}.7z"
-
-[tools.niubash."platforms.windows-arm64"]
-checksum = "sha256:4cc1ec4f7cac37b0a13cea0485d4e413fdda70bfc96b89706cd44630d6d6164c"
-checksum_source = "mise-versions"
-url = "https://github.com/unixwin/niubash/releases/download/v1.5.1/niubash-v1.5.1-win-arm64.7z"
-url_api = "https://api.github.com/repos/unixwin/niubash/releases/assets/779210812"
-
-[tools.niubash."platforms.windows-x64"]
-checksum = "sha256:afc4d6983d3e670d839e20f584d3f5cc6ddc2bef0223c4992020152a7b10dcdd"
-checksum_source = "mise-versions"
-url = "https://github.com/unixwin/niubash/releases/download/v1.5.1/niubash-v1.5.1-win-x64.7z"
-url_api = "https://api.github.com/repos/unixwin/niubash/releases/assets/779210835"
-
 [[tools.pinact]]
 version = "5.0.2"
 backend = "aqua:suzuki-shunsuke/pinact"
@@ -876,18 +855,6 @@ checksum = "sha256:abda382f54a28994e6c7aa220229d5077309def0666bffe0d8d35852bba54
 url = "https://github.com/suzuki-shunsuke/pinact/releases/download/v5.0.2/pinact_windows_amd64.zip"
 url_api = "https://api.github.com/repos/suzuki-shunsuke/pinact/releases/assets/675205667"
 provenance = "github-attestations"
-
-[[tools."pipx:clang-format"]]
-version = "23.1.5"
-backend = "pipx:clang-format"
-specifiers = ["23.1.5"]
-uv = { path = "locks/pipx-clang-format/23.1.5", digest = "sha256:eaf79dafbb2a6d6ce145e72013f8d4d7010d14268564edf7d0f77d4542ce5156" }
-
-[[tools."pipx:copier"]]
-version = "9.19.1"
-backend = "pipx:copier"
-specifiers = ["9.19.1"]
-uv = { path = "locks/pipx-copier/9.19.1", digest = "sha256:d1fd57139c712269456365669e47e693b0f1c858c013b769218fdac16055a6da" }
 
 [[tools."pipx:gersemi"]]
 version = "0.29.2"
@@ -1188,3 +1155,8 @@ checksum = "sha256:a1090868af8ac0ac04c22d79fdd02246fa115a78daf38a741d8db06df1753
 checksum_source = "mise-versions"
 url = "https://github.com/VSCodium/vscodium/releases/download/1.143.17232/VSCodium-win32-x64-1.143.17232.zip"
 url_api = "https://api.github.com/repos/VSCodium/vscodium/releases/assets/684578339"
+
+[[tools.winbash]]
+version = "1.0.0"
+backend = "vfox:winbash"
+specifiers = ["1.0.0"]
