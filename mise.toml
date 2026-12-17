@@ -20,11 +20,11 @@ trusted_config_paths = ["~/Projeler/Yastik"]
 locked = true
 
 [plugins]
-git = "https://github.com/omergoktas/mise-git/archive/9bc8ec3f6d5f9efe930e2f79add2892caf7eb531.zip"
-qt = "https://github.com/omergoktas/mise-qt/archive/8403ffd5584fbdb17fb64a17cc2a16c0e2f44687.zip"
-qt-creator = "https://github.com/omergoktas/mise-qt-creator/archive/65a6d4aef6d7add84c51c6f6c512f6da3b19f79c.zip"
-android-sdk = "https://github.com/omergoktas/mise-android-sdk/archive/ff04705d9b040288410e5400d0d02af566fb8509.zip"
-winbash = "https://github.com/omergoktas/mise-winbash/archive/80dc23bb2003bf71f74f92f5129662448aee546e.zip"
+git = "https://github.com/omergoktas/mise-git/archive/03f2b3347d2094c192e9bd8c49c72ab4d9c37881.zip"
+qt = "https://github.com/omergoktas/mise-qt/archive/3d3b4fbd8e16b1ef1de37adc46776aced1f2bc6b.zip"
+qt-creator = "https://github.com/omergoktas/mise-qt-creator/archive/c1361ed2ff362388a0362acd370fb797e44f1d53.zip"
+android-sdk = "https://github.com/omergoktas/mise-android-sdk/archive/03d5a26504da9b1ea0894445556d165e97a3bf7d.zip"
+winbash = "https://github.com/omergoktas/mise-winbash/archive/ab4bb91b5c293e901d33819966505dfe2a10ca95.zip"
 
 [tools]
 python = "3.12.16"
