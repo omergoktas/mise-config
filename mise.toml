@@ -23,8 +23,8 @@ locked = true
 git = "https://github.com/omergoktas/mise-git/archive/9bc8ec3f6d5f9efe930e2f79add2892caf7eb531.zip"
 qt = "https://github.com/omergoktas/mise-qt/archive/8403ffd5584fbdb17fb64a17cc2a16c0e2f44687.zip"
 qt-creator = "https://github.com/omergoktas/mise-qt-creator/archive/65a6d4aef6d7add84c51c6f6c512f6da3b19f79c.zip"
-android-sdk = "https://github.com/omergoktas/mise-android-sdk/archive/6d0209d6222fbcc0a57750f21c3a4c5eaf6e4f9c.zip"
-winbash = "https://github.com/omergoktas/mise-winbash/archive/e95bac00a0c83f5644c91c44aa93b151632d9e44.zip"
+android-sdk = "https://github.com/omergoktas/mise-android-sdk/archive/67531cda5827a9443d69fe9439f8e154ac6d2447.zip"
+winbash = "https://github.com/omergoktas/mise-winbash/archive/fadfa81ba4ee1bd385a58e12a1e19d986b49dece.zip"
 
 [tools]
 python = "3.12.16"
@@ -62,6 +62,7 @@ version = "pool"
 owner = "global"
 os = ["macos", "linux/x64", "windows"]
 packages = '''
+cmdline-tools;23.0
 platform-tools
 {% if os() != "windows" or arch() != "arm64" -%}
 emulator
@@ -109,6 +110,7 @@ EDITOR = "micro"
 DO_NOT_TRACK = "1"
 GH_NO_UPDATE_NOTIFIER = "1"
 GH_NO_EXTENSION_UPDATE_NOTIFIER = "1"
+PIP_DISABLE_PIP_VERSION_CHECK = "1"
 CLICOLOR_FORCE = "1"
 CMAKE_COLOR_DIAGNOSTICS = "TRUE"
 ATQT_TOOLS_DEBUG_HARDENING_ENABLED = "TRUE"
