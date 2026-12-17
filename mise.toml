@@ -119,6 +119,10 @@ ATQT_TOOLS_DEBUG_HARDENING_ENABLED = "TRUE"
 postinstall = "mise run --skip-tools apps"
 postuninstall = "mise run --skip-tools apps"
 
+[tasks.apps]
+description = "Show the desktop apps of mise.toml in the Dock and Launchpad, the Start menu or the app list, and remove the entries of apps no longer installed"
+run = 'python3 "{{mise_config_dir}}/scripts/apps.py"'
+
 [tasks.gh]
 description = "Run GitHub's gh with your token, such as `mise run gh run list`"
 dir = "{{cwd}}"
@@ -170,6 +174,16 @@ arg "<folder>" help="the folder on the host, relative to its home folder, made i
 arg "<files>..." help="the files or folders here to upload"
 '''
 run = '''tssh -F "{{mise_config_dir}}/remotes.conf"{% for file in usage.files %} --upload-file "{{file}}"{% endfor %} "{{usage.host}}" "mkdir -p '{{usage.folder}}' && trz -y -d '{{usage.folder}}'"'''
+
+[tasks."remote:download"]
+description = "Download files or folders from a host of remotes.conf, whose python3 packs them, into a folder here, such as `mise run remote:download linux-box . audit/log.txt audit/logs`"
+dir = "{{cwd}}"
+usage = '''
+arg "<host>" help="a host of remotes.conf, such as linux-box, windows-box or kokpit"
+arg "<folder>" help="the folder here to put them in, made if missing"
+arg "<paths>..." help="the files or folders on the host, relative to its home folder"
+'''
+run = 'python3 "{{mise_config_dir}}/scripts/remote-download.py"'
 
 [tasks.sound]
 description = "Run a Python script with the sound services' keys, such as `mise run sound make_sounds.py`"

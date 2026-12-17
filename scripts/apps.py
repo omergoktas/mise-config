@@ -1,5 +1,3 @@
-#!/usr/bin/env python3
-#MISE description="Show the desktop apps of mise.toml in the Dock and Launchpad, the Start menu or the app list, and remove the entries of apps no longer installed"
 # Copyright © 2026 Ömer Göktaş. Licensed under the MIT License.
 
 import json
