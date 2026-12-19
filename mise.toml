@@ -1,6 +1,6 @@
 # Copyright © 2026 Ömer Göktaş. Licensed under the MIT License.
 
-min_version = "2026.12.3"
+min_version = "2026.12.12"
 
 [settings]
 experimental = true
