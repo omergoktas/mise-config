@@ -19,6 +19,9 @@ trusted_config_paths = ["~/Projeler/Yastik"]
 [tool_config]
 locked = true
 
+[task_config]
+shell = "mise"
+
 [plugins]
 git = "https://github.com/omergoktas/mise-git/archive/03f2b3347d2094c192e9bd8c49c72ab4d9c37881.zip"
 qt = "https://github.com/omergoktas/mise-qt/archive/3d3b4fbd8e16b1ef1de37adc46776aced1f2bc6b.zip"
@@ -30,17 +33,15 @@ winbash = "https://github.com/omergoktas/mise-winbash/archive/ab4bb91b5c293e901d
 python = "3.12.16"
 "pipx:gersemi" = "0.29.2"
 ruff = "0.17.4"
-jactionlint = "2.6.0"
-pinact = "5.0.2"
+arbitre = "3.0.0"
 gh = "2.103.3"
 git = "2.56.1"
 tombi = "1.11.2"
 copier = "9.19.1"
 tssh = "0.1.27"
-trzsz-go = "1.2.0"
-fnox = "1.51.0"
+trzsz = "1.2.0"
+fnox = "1.54.0"
 uv = "0.13.7"
-qt-creator = "21.0.0"
 qt = { version = "6.12.1", docs = "all" }
 "conda:include-what-you-use" = { version = "0.27", os = ["macos", "linux", "windows/x64"] }
 "conda:aria2" = { version = "1.37.0", os = ["macos", "linux"] }
@@ -70,8 +71,32 @@ system-images;android-37.0;google_apis;{{ arch(arm64="arm64-v8a", x64="x86_64") 
 {% endif -%}
 '''
 
+[tools.qt-creator]
+version = "21.0.0"
+depends = ["python"]
+postinstall = """\
+  python3 "{{ mise_config_dir }}/scripts/app-install.py" "Qt Creator" \
+  --macos "Qt Creator.app" \
+  --windows bin/qtcreator.exe \
+  --linux bin/qtcreator \
+  --linux-icon share/icons/hicolor/512x512/apps/QtProject-qtcreator.png \
+  --linux-categories "Development;IDE;Qt;" \
+  --linux-wm-class org.qt-project.qtcreator"""
+postuninstall = 'python3 "{{ mise_config_dir }}/scripts/app-uninstall.py" "Qt Creator"'
+
 [tools.vscodium]
 version = "1.143.17232"
+depends = ["python"]
+postinstall = """\
+  python3 "{{ mise_config_dir }}/scripts/app-install.py" VSCodium \
+  --macos VSCodium.app \
+  --windows VSCodium.exe \
+  --windows-app-id VSCodium.VSCodium \
+  --linux bin/codium \
+  --linux-icon resources/app/resources/linux/code.png \
+  --linux-categories "Development;IDE;TextEditor;" \
+  --linux-wm-class codium"""
+postuninstall = 'python3 "{{ mise_config_dir }}/scripts/app-uninstall.py" VSCodium'
 asset_pattern = '{% raw %}VSCodium-{{ os(macos="darwin", windows="win32") }}-{{ arch() }}-*.{% if os() == "linux" %}tar.gz{% else %}zip{% endif %}{% endraw %}'
 bin_path = '{% if os() == "macos" %}VSCodium.app/Contents/Resources/app/bin{% else %}bin{% endif %}'
 
@@ -81,6 +106,11 @@ vscodium = "github:VSCodium/vscodium"
 # Workaround: aqua's recipes hand Windows ARM64 the x64 build of these two.
 micro = "github:micro-editor/micro"
 uv = "github:astral-sh/uv"
+
+[completions]
+tombi = "tombi completion {shell}"
+arbitre = "arbitre --completion {shell}"
+copier = { run = "copier --completions {shell}", shells = ["bash", "fish"] }
 
 [bootstrap.packages]
 "dnf:bc" = "latest"
@@ -114,14 +144,6 @@ PIP_DISABLE_PIP_VERSION_CHECK = "1"
 CLICOLOR_FORCE = "1"
 CMAKE_COLOR_DIAGNOSTICS = "TRUE"
 ATQT_TOOLS_DEBUG_HARDENING_ENABLED = "TRUE"
-
-[hooks]
-postinstall = "mise run --skip-tools apps"
-postuninstall = "mise run --skip-tools apps"
-
-[tasks.apps]
-description = "Show the desktop apps of mise.toml in the Dock and Launchpad, the Start menu or the app list, and remove the entries of apps no longer installed"
-run = 'python3 "{{mise_config_dir}}/scripts/apps.py"'
 
 [tasks.gh]
 description = "Run GitHub's gh with your token, such as `mise run gh run list`"
