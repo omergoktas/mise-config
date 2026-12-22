@@ -32,7 +32,7 @@
 ## Changing It
 
 - **A tool:** change `mise.toml`, then run `mise lock --global` in the home folder.
-- **A secret:** run `fnox set --global <NAME> --source secrets/<NAME>.age` in this folder, and never in a project's: there fnox encrypts it to the project's keys.
+- **A secret:** run `fnox set --global <NAME> --source secrets/<name>.age`, the file in lowercase, in this folder, and never in a project's: there fnox encrypts it to the project's keys.
 - **A host:** add its block to `remotes.conf` and store its password as a secret.
 
 Then commit and push from this folder, and pull on every other machine:
