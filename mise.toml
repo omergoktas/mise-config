@@ -141,23 +141,13 @@ DO_NOT_TRACK = "1"
 GH_NO_UPDATE_NOTIFIER = "1"
 GH_NO_EXTENSION_UPDATE_NOTIFIER = "1"
 PIP_DISABLE_PIP_VERSION_CHECK = "1"
-CLICOLOR_FORCE = "1"
+CLICOLOR_FORCE = '''{{ get_env(name="CLICOLOR_FORCE", default="1") }}'''
 CMAKE_COLOR_DIAGNOSTICS = "TRUE"
 ATQT_TOOLS_DEBUG_HARDENING_ENABLED = "TRUE"
 
-[tasks.gh]
-description = "Run GitHub's gh with your token, such as `mise run gh run list`"
-dir = "{{cwd}}"
-raw = true
-raw_args = true
-run = "fnox exec --only GITHUB_TOKEN -- gh"
-
-[tasks.git]
-description = "Run git with your GitHub login, such as `mise run git push`"
-dir = "{{cwd}}"
-raw = true
-raw_args = true
-run = "fnox exec --only GITHUB_TOKEN -- git"
+[wrappers.gh]
+command = "fnox"
+args = ["exec", "--only", "GITHUB_TOKEN", "--", "gh"]
 
 [tasks.remote]
 description = "Open tssh's menu of the hosts in remotes.conf, a shell on the host named, such as `mise run remote kokpit`, or run a quoted command there, such as `mise run remote kokpit 'uname -a'`"
@@ -206,10 +196,3 @@ arg "<folder>" help="the folder here to put them in, made if missing"
 arg "<paths>..." help="the files or folders on the host, relative to its home folder"
 '''
 run = 'python3 "{{mise_config_dir}}/scripts/remote-download.py"'
-
-[tasks.sound]
-description = "Run a Python script with the sound services' keys, such as `mise run sound make_sounds.py`"
-dir = "{{cwd}}"
-raw = true
-raw_args = true
-run = "fnox exec --only ELEVENLABS_API_KEY --only GEMINI_API_KEY -- python3"

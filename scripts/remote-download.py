@@ -1,5 +1,6 @@
 # Copyright © 2026 Ömer Göktaş. Licensed under the MIT License.
 
+import contextlib
 import os
 import shlex
 import shutil
@@ -10,9 +11,12 @@ from pathlib import Path
 
 # Workaround: tssh lets tsz download only in a terminal, so the host's python3 sends a tar stream.
 PACK = """import os, sys, tarfile
-with tarfile.open(fileobj=sys.stdout.buffer, mode="w|") as archive:
-    for path in sys.argv[1:]:
-        archive.add(path, arcname=os.path.basename(os.path.normpath(path)))
+try:
+    with tarfile.open(fileobj=sys.stdout.buffer, mode="w|") as archive:
+        for path in sys.argv[1:]:
+            archive.add(path, arcname=os.path.basename(os.path.normpath(path)))
+except OSError as error:
+    sys.exit(str(error))
 """
 
 
@@ -29,16 +33,19 @@ def main() -> int:
     folder.mkdir(parents=True, exist_ok=True)
     command = " ".join(shlex.quote(part) for part in ("python3", "-c", PACK, *paths))
     names = []
+    complete = False
     with (
         subprocess.Popen([tssh, "-F", str(config), host, command], stdout=subprocess.PIPE) as process,
+        contextlib.suppress(tarfile.ReadError),
         tarfile.open(fileobj=process.stdout, mode="r|") as archive,
     ):
         for member in archive:
             archive.extract(member, folder, filter="data")
             if "/" not in member.name:
                 names.append(member.name)
-    if process.returncode != 0:
-        sys.exit(f"tssh or the host's python3 failed with exit code {process.returncode}; see its output above.")
+        complete = True
+    if process.returncode != 0 or not complete:
+        sys.exit(f"The download from {host} failed with exit code {process.returncode}; see the output above.")
     print(f"Downloaded {', '.join(names)} from {host} into {folder}")
     return 0
 

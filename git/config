@@ -10,7 +10,7 @@
 [credential]
 	helper =
 [credential "https://github.com"]
-	helper = "!f() { test \"$1\" = get && test -n \"$GITHUB_TOKEN\" && echo username=x-access-token && echo \"password=$GITHUB_TOKEN\"; }; f"
+	helper = "!f() { test \"$1\" = get && token=\"${GITHUB_TOKEN:-$(fnox get GITHUB_TOKEN)}\" && echo username=x-access-token && echo \"password=$token\"; }; f"
 [merge]
 	tool = codium
 [mergetool "codium"]
