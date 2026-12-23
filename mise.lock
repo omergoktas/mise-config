@@ -856,9 +856,9 @@ backend = "vfox:qt"
 specifiers = ["6.12.1"]
 
 [[tools.qt-creator]]
-version = "21.0.0"
+version = "21.0.1"
 backend = "vfox:qt-creator"
-specifiers = ["21.0.0"]
+specifiers = ["21.0.1"]
 
 [[tools.ruff]]
 version = "0.17.4"

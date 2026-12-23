@@ -1,6 +1,6 @@
 # Copyright © 2026 Ömer Göktaş. Licensed under the MIT License.
 
-min_version = "2026.12.12"
+min_version = "2026.12.15"
 
 [settings]
 experimental = true
@@ -72,7 +72,7 @@ system-images;android-37.0;google_apis;{{ arch(arm64="arm64-v8a", x64="x86_64") 
 '''
 
 [tools.qt-creator]
-version = "21.0.0"
+version = "21.0.1"
 depends = ["python"]
 postinstall = """\
   python3 "{{ mise_config_dir }}/scripts/app-install.py" "Qt Creator" \
