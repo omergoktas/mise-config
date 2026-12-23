@@ -1070,9 +1070,6 @@ version = "1.143.17232"
 backend = "github:VSCodium/vscodium"
 specifiers = ["1.143.17232"]
 
-[tools.vscodium.options]
-asset_pattern = 'VSCodium-{{ os(macos="darwin", windows="win32") }}-{{ arch() }}-*.{% if os() == "linux" %}tar.gz{% else %}zip{% endif %}'
-
 [tools.vscodium."platforms.linux-arm64"]
 checksum = "sha256:9f270ae242561812acd02be9cf5c13c848da359b356327adfe44b815a9532309"
 checksum_source = "mise-versions"

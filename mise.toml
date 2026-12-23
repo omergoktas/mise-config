@@ -48,7 +48,7 @@ qt = { version = "6.12.1", docs = "all" }
 "conda:benchmark" = { version = "1.10.0", os = ["macos", "linux", "windows/x64"] }
 "conda:tree" = { version = "2.3.2", os = ["macos", "linux"] }
 "github:aria2/aria2" = { version = "1.37.0", version_prefix = "release-", os = ["windows/x64"], asset_pattern = "aria2-*-win-64bit-build1.zip" }
-llvm-tools = { version = "23.1.5", os = ["macos/arm64", "linux", "windows"], matching = "tools", strip_components = 1, bin_path = "bin" }
+llvm-tools = { version = "23.1.5", os = ["macos/arm64", "linux", "windows"], matching = "tools" }
 winbash = { version = "1.0.0", os = ["windows"], inputrc = "{{ mise_config_dir }}/winbash/inputrc" }
 
 [tools.micro]
@@ -97,7 +97,6 @@ postinstall = """\
   --linux-categories "Development;IDE;TextEditor;" \
   --linux-wm-class codium"""
 postuninstall = 'python3 "{{ mise_config_dir }}/scripts/app-uninstall.py" VSCodium'
-asset_pattern = '{% raw %}VSCodium-{{ os(macos="darwin", windows="win32") }}-{{ arch() }}-*.{% if os() == "linux" %}tar.gz{% else %}zip{% endif %}{% endraw %}'
 bin_path = '{% if os() == "macos" %}VSCodium.app/Contents/Resources/app/bin{% else %}bin{% endif %}'
 
 [tool_alias]
